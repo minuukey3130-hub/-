@@ -421,7 +421,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 .wbusy > span:nth-child(2) { flex: 1; min-width: 0; }
 .wtoast { position: absolute; left: 10px; right: 58px; top: 10px; z-index: 4; background: var(--surface); color: var(--fg); box-shadow: var(--shadow); }
 .wpanel { position: absolute; left: 0; right: 0; bottom: var(--wtabh, 62px); max-height: 52%; background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; z-index: 10; }
-@media (min-width: 760px) { .wpanel { left: auto; right: 12px; top: 70px; bottom: calc(var(--wtabh, 62px) + 12px); width: 390px; max-height: none; border-radius: 18px; } .wzoom { right: auto; left: 10px; } }
+
 .wph { display: flex; align-items: center; gap: 8px; padding: 10px 16px 8px; border-bottom: 1px solid var(--line); }
 .wph .sp { flex: 1; }
 .wph button { color: var(--muted); display: inline-flex; padding: 2px; }
@@ -450,6 +450,38 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 .evlist { display: grid; gap: 3px; font-size: 14px; }
 .evlist .good { color: var(--good); font-weight: 700; }
 .evlist .bad { color: var(--bad); font-weight: 700; }
+
+.wib { color: var(--muted); padding: 4px; display: inline-flex; border-radius: 10px; }
+.wib[aria-pressed="true"] { color: var(--accent); background: var(--surface-2); }
+.wbody { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.wbody > .wmap { flex: 0 0 40%; }
+.wbody.big > .wmap { flex: 0 0 68%; }
+.wchat { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; background: var(--bg); border-top: 1px solid var(--line); }
+@media (min-width: 860px) { .wbody { flex-direction: row; } .wbody > .wmap, .wbody.big > .wmap { flex: 1 1 0; min-width: 0; } .wchat { flex: 0 0 420px; width: 420px; max-width: 45%; min-width: 0; border-top: 0; border-left: 1px solid var(--line); } #zbig { display: none; } }
+.wwho { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 4px; scrollbar-width: none; flex: none; }
+.wwho::-webkit-scrollbar { display: none; }
+.wwho button, .wwho select { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--fg); position: relative; white-space: nowrap; }
+.wwho button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.wwho .swatch { width: 10px; height: 10px; }
+.wwho .dot { position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); }
+.wto { font-size: 12px; padding: 0 14px 4px; flex: none; }
+.wmsgs { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 12px 12px; display: grid; gap: 8px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+.wm { max-width: 88%; padding: 8px 12px; font-size: 14.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wm.me { justify-self: end; background: var(--accent); color: #fff; border-radius: 16px 16px 4px 16px; }
+.wm.them { justify-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; }
+.wm.sys { justify-self: stretch; max-width: none; background: var(--surface-2); border-radius: 12px; display: grid; gap: 6px; font-size: 14px; }
+.wm .who { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+.wm.sys .who { color: var(--accent); }
+.wbusy2 { display: flex; align-items: center; gap: 10px; }
+.wbusy2 > span:nth-child(2) { flex: 1; min-width: 0; font-size: 13px; }
+.wcomp { display: flex; gap: 8px; align-items: flex-end; padding: 8px 12px max(8px, env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); flex: none; }
+.wcomp textarea { flex: 1 1 0; width: 0; min-width: 0; height: 44px; max-height: 120px; resize: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 22px; padding: 10px 16px; line-height: 1.5; font-size: 15px; }
+.winfo { position: absolute; left: 8px; right: 56px; bottom: 8px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 8px 10px; display: flex; align-items: center; gap: 8px; z-index: 3; flex-wrap: wrap; }
+.winfo .wi-t { flex: 1; min-width: 120px; display: grid; line-height: 1.3; }
+.winfo .wi-t span { font-size: 12px; color: var(--muted); }
+.winfo .btn { padding: 6px 10px; font-size: 13px; }
+.wbody .wpanel { position: absolute; left: 8px; right: 8px; top: 8px; bottom: auto; max-height: calc(100% - 16px); border-radius: 18px; z-index: 15; }
+@media (min-width: 860px) { .wbody .wpanel { left: 12px; right: auto; width: 400px; top: 12px; } }
 </style>
 
 <div class="app" id="app"></div>
@@ -458,7 +490,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 (() => {
   // ================= 基本 =================
   const SAVE_KEY = 'banshoroku.saves.v2';
-  const APP_VERSION = '第20版（11月28日）';
+  const APP_VERSION = '第21版（12月1日）';
   const ENT_STATUS = ['生存', '負傷', '重傷', '戦闘不能', '拘束', '逃走', '行方不明', '死亡'];
   const S = { sample: null, aiChecked: false, G: null, busy: false, ctl: null, sheet: null, full: false, variants: null, chatWith: null, chatBusy: false, toast: '', showSugg: false, itemSel: null, histOpen: false };
   const app = document.getElementById('app');
@@ -986,7 +1018,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
       suggestions: [`隣県に使者を送り、不可侵の約束を取りつける`, `県内の物資と人員を把握し、守りを固める`, `${H.spec.split('・')[0]}を武器に、近くの県へ取引を持ちかける`],
       status: 'playing',
       pref: { home, scen, regions, alliances, seaUsedTurn: -1 },
-      intro: `2026年4月1日、朝。\n目を覚ますと、日本は47に割れていた。国の機能は止まり、テレビは各都道府県の「暫定政府樹立」を次々と伝えている。\n\nあなたは${H.full}の知事補佐。知事から県の舵取りを託された。${H.full}の強みは${H.spec.split('・').slice(0, 2).join('と')}。\n${scenText}\n\n【遊び方】日本は${DIST_IDS.length}の区画に分かれている。地図は指でずらしたり、2本指（PC はホイール）で拡大・縮小できる。自分の区画を押してから隣の区画を押すと、攻撃・移動の命令を出せる。外交は「外交」から。命令を出し終えたら「ターン終了」。1ターン = 1週間。\nほかの46都道府県は、それぞれ別の AI が自分の県のために命令を決める。審判の AI は全員の命令を同じ基準で審査するだけで、勝ち負けの計算はゲームが行う。`,
+      intro: `2026年4月1日、朝。\n目を覚ますと、日本は47に割れていた。国の機能は止まり、テレビは各都道府県の「暫定政府樹立」を次々と伝えている。\n\nあなたは${H.full}の知事補佐。知事から県の舵取りを託された。${H.full}の強みは${H.spec.split('・').slice(0, 2).join('と')}。\n${scenText}\n\n【遊び方】すべて文章で進める。話せる相手は、自分の県の幹部（内政・軍事）と、他県の知事。\n・幹部に「延岡に兵10で攻め込め」「守りを固めろ」「漁船を集めて補給線を作れ」のように指示すると、実行され、その日数だけ時間が進んで世界が動く。質問や相談だけなら時間は進まない。\n・他県の知事とは、同盟・不可侵・降伏の勧告などを文章で直接交渉できる。会話では時間は進まない。\n・ほかの46都道府県は、それぞれ別の AI が自分の県のために動く。審判の AI は全員の動きを同じ基準で審査するだけで、勝ち負けの計算はゲームが行う。\n・地図は指でずらしたり、2本指（PC はホイール）で拡大・縮小できる。区画を押すと、その区画の名前を文に入れたり、その県の知事と話したりできる。`,
     };
     ensureWar(g);
     g.player = { name: `${H.full}の知事補佐`, abilities: `${H.full}の行政・外交・部隊の指揮。強み: ${H.spec}`, power: `${H.full}の国力（人口${H.pop}万人）に見合う`, limits: '一県の力しかない。補給が尽きると戦えない。' };
@@ -1146,8 +1178,11 @@ ${lines.join('\n')}
   // 古い記録（県単位）や新しい世界を、区画つきの状態にする
   function ensureWar(g) {
     const P = g.pref;
-    if (P.v === 3 && P.d) return g;
-    P.v = 3;
+    if (P.v >= 3 && P.d) {
+      if (P.v === 3) { P.v = 4; P.pacts = arr(P.pacts).map((p) => ({ ...p, until: num(P.day, 0) + Math.max(0, p.until - g.turn) * 7 })); P.orders = []; P.indiv = 4; }
+      return g;
+    }
+    P.v = 4;
     P.d = {};
     DIST_IDS.forEach((id) => {
       const D = DIST[id];
@@ -1164,7 +1199,7 @@ ${lines.join('\n')}
     P.lastMoves = [];
     P.seed = hashStr(g.id);
     P.day = num(P.day, 0);
-    P.indiv = P.indiv || 6;
+    P.indiv = P.indiv || 4;
     g.date = warDate(P.day);
     syncRegions(g);
     return g;
@@ -1188,7 +1223,7 @@ ${lines.join('\n')}
     return f;
   }
   const allied = (g, a, b) => a === b || g.pref.alliances.some((x) => x.members.includes(a) && x.members.includes(b));
-  const pacted = (g, a, b) => g.pref.pacts.some((p) => ((p.a === a && p.b === b) || (p.a === b && p.b === a)) && p.until > g.turn);
+  const pacted = (g, a, b) => g.pref.pacts.some((p) => ((p.a === a && p.b === b) || (p.a === b && p.b === a)) && p.until > g.pref.day);
   function seaReach(a, b) {
     const A = DIST[a]; const B = DIST[b];
     if (!A.sea || !B.sea || a === b) return false;
@@ -1210,7 +1245,7 @@ ${lines.join('\n')}
     const owner = P.d[to].o;
     if (type === 'sea') {
       if (!seaReach(from, to)) return { err: `${dShort(from)}から${dShort(to)}へは海から行けない` };
-      if (P.seaUsed[fid] === g.turn + 1) return { err: '海からの上陸は 1 手に 1 回まで' };
+      if (P.seaUsed[fid] === g.turn + 1) return { err: '海からの上陸は 1 回の行動で 1 つまで' };
     } else if (!DIST[from].adj.includes(to)) return { err: `${dShort(from)}と${dShort(to)}は隣り合っていない` };
     if (type === 'move' && owner !== fid) return { err: `${dShort(to)}は自分の区画ではない（攻撃にする）` };
     if (type === 'attack' && owner === fid) return { err: `${dShort(to)}は自分の区画（移動にする）` };
@@ -1268,7 +1303,7 @@ ${lines.join('\n')}
       report.push({ k: 'diplo', text: `${who}受け入れた（${name}）${text ? `「${text}」` : ''}`, good: item.from === P.home || item.to === P.home });
     } else if (item.kind === 'pact') {
       P.pacts = P.pacts.filter((p) => !((p.a === item.from && p.b === item.to) || (p.a === item.to && p.b === item.from)));
-      P.pacts.push({ a: item.from, b: item.to, until: g.turn + 8 });
+      P.pacts.push({ a: item.from, b: item.to, until: P.day + 56 });
       report.push({ k: 'diplo', text: `${who}受け入れた（8 手のあいだ互いに攻めない）${text ? `「${text}」` : ''}` });
     } else if (item.kind === 'merge') {
       DIST_IDS.forEach((id) => { if (P.d[id].o === item.to) P.d[id].o = item.from; });
@@ -1281,7 +1316,7 @@ ${lines.join('\n')}
     const P = g.pref;
     if (d.type === 'propose') {
       if (P.inbox.some((x) => x.from === d.f && x.to === d.to && x.kind === d.kind)) return;
-      const item = { id: 'm' + hashStr(d.f + d.to + d.kind + g.turn).toString(36).slice(0, 5), from: d.f, to: d.to, kind: d.kind, text: d.text, turn: g.turn + 1 };
+      const item = { id: 'm' + hashStr(d.f + d.to + d.kind + g.turn).toString(36).slice(0, 5), from: d.f, to: d.to, kind: d.kind, text: d.text, turn: g.turn + 1, day: P.day };
       P.inbox.push(item);
       report.push({ k: 'diplo', text: `${pfName(d.f)}が${pfName(d.to)}に${KIND_NAME[d.kind]}を申し入れた${d.text ? `「${d.text}」` : ''}` });
     } else if (d.type === 'respond') {
@@ -1369,7 +1404,7 @@ ${lines.join('\n')}
   function diploText(g, fid) {
     const P = g.pref;
     const al = P.alliances.find((a) => a.members.includes(fid));
-    const pacts = P.pacts.filter((p) => p.until > g.turn && (p.a === fid || p.b === fid)).map((p) => `${pfName(p.a === fid ? p.b : p.a)}（${p.until - g.turn}手）`);
+    const pacts = P.pacts.filter((p) => p.until > P.day && (p.a === fid || p.b === fid)).map((p) => `${pfName(p.a === fid ? p.b : p.a)}（あと${p.until - P.day}日）`);
     return `同盟: ${al ? `${al.name}（${al.members.map((m) => PF[m].short).join('・')}）` : 'なし'}／不可侵: ${pacts.join('・') || 'なし'}`;
   }
   function neighborsOf(g, fid, fs) {
@@ -1397,13 +1432,14 @@ ${lines.join('\n')}
     const big = Object.values(fs).sort((a, b) => b.troops - a.troops).slice(0, 6).map((f) => `${pfName(f.id)}（${f.ds.length}区画・兵${f.troops}）`).join('、');
     const inbox = P.inbox.filter((x) => x.to === fid).map((x) => `- id:${x.id} ${pfName(x.from)}${x.from === P.home ? '（プレイヤー）' : ''}から: ${KIND_NAME[x.kind]}「${x.text}」`).join('\n');
     const chat = arr(g.chats && g.chats[e.id]).slice(-6).map((m) => `${m.role === 'me' ? 'プレイヤー' : 'あなた'}「${str(m.text).slice(0, 80)}」`).join(' ');
-    return `【勢力AI】あなたは「都道府県バトルロワイヤル」で、${H.full}の暫定政府の指導者を演じる。自分の勢力の今週の命令と外交を決める。あなたは${H.full}の立場だけで考える（ほかの県の思惑は知らない）。
+    return `【勢力AI】あなたは「都道府県バトルロワイヤル」で、${H.full}の暫定政府の指導者を演じる。これから数日（${num(P.stepDays, 3)}日間）の自分の勢力の命令と外交を決める。あなたは${H.full}の立場だけで考える（ほかの県の思惑は知らない）。
 
 【あなたの人物設定】性格: ${pe.personality || H.temper}／口調: ${pe.speech || H.speech}／大事にするもの: ${pe.values || H.full + 'の存続'}／絶対にしないこと: ${pe.never || '理由もなく県を明け渡す'}
 【あなたの県の強み】${H.spec}
 【覚えていること】${arr(e.memory).slice(-6).join('／') || 'とくになし'}
 【プレイヤー（${pfName(P.home)}）への好感】${num(e.relation, 0)}（−100〜100）${chat ? '\n【プレイヤーとの最近の会話】' + chat : ''}
-【日付】${g.date}（${g.turn + 1}手目。1手 = 1週間）
+【日付】${g.date}
+【プレイヤーへの構え】${e.stance || '様子見'}
 【あなたの領土】${mine.length}区画・兵${fs[fid].troops}
 ${mine.map((id) => distLine(g, id, fid)).join('\n')}
 【あなたの外交】${diploText(g, fid)}
@@ -1412,16 +1448,17 @@ ${nbTxt}
 【全国の大勢力】${big}
 【あなたへの申し入れ】
 ${inbox || 'なし'}
-【先週の出来事】
+【最近の出来事】
 ${recentReport(g)}
 
 決まり:
 ${ORDER_RULES}
 - 人物設定と県の事情（強み・弱み・人口）に沿って、本気で生き残りと勢力拡大を狙う。勝ち目の薄い攻撃はしない。守りを空にしない。
 - 届いた申し入れには必ず respond で返事をする（性格・損得・好感で決める）。
+- プレイヤー（${pfName(P.home)}）との外交は diplomacy ではなく、会話で行う。プレイヤーに直接伝えたいこと（同盟の打診・脅し・抗議・降伏の勧告など）が本当にあるときだけ message_to_player に書く（人物の口調で 120 字以内。なければ空文字）。プレイヤーとの会話で約束したことは守る（破るなら、それが性格に合うときだけ）。
 - statement は全国に聞こえる声明（人物の口調で 40 字以内。言うことがなければ空文字）。
 次の JSON だけを返す:
-{"thought": "今週の狙い（40字以内。ほかの勢力には見えない）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "diplomacy": [{"type": "propose", "to": "県名", "kind": "alliance", "text": "一言"}, {"type": "respond", "id": "申し入れのid", "accept": true, "text": "一言"}], "statement": ""}
+{"thought": "狙い（40字以内。ほかの勢力には見えない）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "diplomacy": [{"type": "propose", "to": "県名", "kind": "alliance", "text": "一言"}, {"type": "respond", "id": "申し入れのid", "accept": true, "text": "一言"}], "statement": "", "message_to_player": ""}
 命令がなければ orders は空の配列。`;
   }
   function batchPrompt(g, list, fs) {
@@ -1433,10 +1470,10 @@ ${ORDER_RULES}
       return `■${PF[fid].full}（性格: ${(e.persona && e.persona.personality) || PF[fid].temper}／口調: ${PF[fid].speech}）${fs[fid].ds.length}区画・兵${fs[fid].troops}｜${diploText(g, fid)}${num(e.relation, 0) ? `｜プレイヤーへの好感 ${e.relation}` : ''}
 ${front.map((id) => distLine(g, id, fid)).join('\n')}${inbox ? '\n申し入れ: ' + inbox : ''}`;
     }).join('\n');
-    return `【勢力AI・まとめ】あなたは「都道府県バトルロワイヤル」で、下の各県の暫定政府の指導者を、それぞれ別々に演じる。県ごとに、その県の立場・性格・事情だけで今週の命令と外交を決める（ほかの県の思惑は知らないものとして）。プレイヤーは${pfName(P.home)}。
+    return `【勢力AI・まとめ】あなたは「都道府県バトルロワイヤル」で、下の各県の暫定政府の指導者を、それぞれ別々に演じる。県ごとに、その県の立場・性格・事情だけで、これから 1 週間の命令と外交を決める（ほかの県の思惑は知らないものとして）。プレイヤーは${pfName(P.home)}。
 
-【日付】${g.date}（${g.turn + 1}手目。1手 = 1週間）
-【先週の出来事】
+【日付】${g.date}
+【最近の出来事】
 ${recentReport(g, 10)}
 【各県】（前線の区画だけを示す）
 ${blocks}
@@ -1444,7 +1481,7 @@ ${blocks}
 決まり:
 ${ORDER_RULES}
 - それぞれの性格と事情で、本気で生き残りと拡大を狙う。勝ち目の薄い攻撃はしない。守りを空にしない。様子見の県は orders を空にしてよい。
-- 届いた申し入れには必ず respond で返事をする。
+- 届いた申し入れには必ず respond で返事をする。プレイヤー（${pfName(P.home)}）への申し入れはしない（プレイヤーとは会話で外交する）。
 次の JSON だけを返す（動きのある県だけ書けばよい）:
 {"factions": [{"pref": "県名", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "diplomacy": [], "statement": "声明（口調どおり40字以内、無ければ空）"}]}`;
   }
@@ -1458,21 +1495,21 @@ ${ORDER_RULES}
     const mine = warFactions(g)[P.home];
     return `【審判】あなたは「都道府県バトルロワイヤル」の審判。ゲームの進行役ではなく、全勢力の命令を客観的に、同じ基準で審査するだけ。プレイヤーをひいきしない。物語の都合で判定を曲げない。
 
-【日付】${g.date}（${g.turn + 1}手目。1手 = 1週間）
-【今週の命令】（兵の数・守りの数・勝敗の計算はゲームが行う。あなたは計算に入らない要素だけを評価する）
+【日付】${g.date}（これから${num(P.stepDays, 3)}日間）
+【この間の命令】（兵の数・守りの数・勝敗の計算はゲームが行う。あなたは計算に入らない要素だけを評価する）
 ${lines || 'なし'}
-【今週の外交】
+【この間の外交】
 ${dl || 'なし'}
 【声明】${statements.map((s) => `${pfName(s.f)}「${s.text}」`).join('／') || 'なし'}
-【プレイヤー（${pfName(P.home)}・${mine ? mine.ds.length : 0}区画・兵${mine ? mine.troops : 0}）の方針・特別な行動】
+【プレイヤー（${pfName(P.home)}・${mine ? mine.ds.length : 0}区画・兵${mine ? mine.troops : 0}）の軍事以外の施策】
 ${note || 'なし'}
 
 審査の決まり:
 - 攻撃・上陸攻撃（#番号）ごとに、計算に入らない要素で補正 mod（-0.15〜0.15）をつける: 地形（山地・川・海峡・半島）、季節と天候、補給線の長さ、その県の強み（工業・港・食料・交通網など）、奇襲かどうか、作戦の巧拙。特別な理由がなければ 0。プレイヤーにも AI にも同じ基準を使う。
 - 命令の内容が現実の地理や県の事情から見てありえないものだけ、ok を false にする（めったに使わない）。
-- プレイヤーの「方針・特別な行動」が書かれていれば、実現できるかを公平に判定する（outcome）。効果は小さく、根拠のあるものだけ: 区画の兵の増減（1区画あたり −10〜+8）、ほかの県の好感の増減（−10〜+10）。現実離れした行動（核兵器・超能力・一晩で大軍を作るなど）は failure。何も書かれていなければ outcome は "none"。
+- プレイヤーの施策が書かれていれば、実現できるかを公平に判定する（outcome）。効果は小さく、根拠のあるものだけ: 区画の兵の増減（1区画あたり −10〜+8）、ほかの県の好感の増減（−10〜+10）。現実離れした行動（核兵器・超能力・一晩で大軍を作るなど）は failure。何も書かれていなければ outcome は "none"。
 次の JSON だけを返す:
-{"verdicts": [{"no": 番号, "ok": true, "mod": 0, "reason": "補正の理由（20字以内）"}], "player": {"outcome": "success か partial か failure か none", "reason": "判定の理由（40字以内）", "troops": [{"district": "区画id", "delta": 整数}], "relations": [{"pref": "県名", "delta": 整数}]}, "notes": "今週の審査の総評（60字以内）"}
+{"verdicts": [{"no": 番号, "ok": true, "mod": 0, "reason": "補正の理由（20字以内）"}], "player": {"outcome": "success か partial か failure か none", "reason": "判定の理由（40字以内）", "troops": [{"district": "区画id", "delta": 整数}], "relations": [{"pref": "県名", "delta": 整数}]}, "notes": "審査の総評（60字以内）"}
 verdicts は補正が 0 でないもの・ok が false のものだけでよい。`;
   }
   function narratorPrompt(g, report, statements, gmNotes) {
@@ -1488,146 +1525,307 @@ ${report.map((r) => '- ' + r.text).join('\n') || '大きな戦いはなかった
 {"headline": "見出し（25字以内）", "story": "今週の戦況を伝えるニュース（150〜300字。プレイヤーの県に関わる出来事を先に。声明は「」で引用してよい）"}`;
   }
 
-  // ---------- 1 手を進める ----------
-  const WAR_PHASE = { think: '各県の AI が今週の命令を考えています…', judge: '審判 AI が全員の命令を審査しています…', news: '記者が戦況をまとめています…' };
-  async function endWarTurn() {
-    if (S.busy || !S.G || S.G.status !== 'playing') return;
+  // ---------- 文章で進める（自分の県の内政・他県の知事）----------
+  // 内政の幹部への指示で世界が動く（実行の日数だけ時間が進む）。他県の知事との会話は時間を進めず、合意はその場で反映する。
+  const NAISEI = 'naisei';
+  const WAR_PHASE = { naisei: '幹部が指示を整理しています…', think: '各県が動いています…', judge: '審判 AI が全員の動きを審査しています…', report: '幹部が結果をまとめています…', talk: '返事を待っています…' };
+  const govName = (f) => `${PF[f].full}知事`;
+  function pushMsg(g, id, m) { g.chats[id] = [...arr(g.chats[id]), { date: g.date, ...m }].slice(-80); }
+  function naiseiPrompt(g, text) {
+    const P = g.pref;
+    const fs = warFactions(g);
+    const home = P.home;
+    const H = PF[home];
+    const mine = fs[home] ? fs[home].ds : [];
+    const nbs = fs[home] ? neighborsOf(g, home, fs) : [];
+    const hist = arr(g.chats[NAISEI]).slice(-10).map((m) => `${m.role === 'me' ? '知事補佐' : m.role === 'sys' ? '（報告）' : '幹部'}: ${str(m.text).slice(0, 200)}`).join('\n');
+    const talks = g.entities.filter((e) => arr(g.chats[e.id]).length).slice(0, 8).map((e) => `- ${govName(e.pref)}（好感${e.relation}・${e.stance || '様子見'}）: ${arr(g.chats[e.id]).slice(-2).map((m) => `${m.role === 'me' ? 'こちら' : '相手'}「${str(m.text).slice(0, 60)}」`).join(' ')}`).join('\n');
+    return `【内政】あなたは${H.full}の暫定政府で、内政と軍事を取りまとめる幹部たち（県庁の参謀）。知事補佐（プレイヤー）の文章での指示を受け、実行できる形に直して実行に移す。
+【話し方】実務的で率直。${H.speech}が少し混じる丁寧語。
+【日付】${g.date}
+【わが県の領土】${mine.length}区画・兵${fs[home] ? fs[home].troops : 0}（区画 id（名前）兵／補充／隣の区画）
+${mine.map((id) => distLine(g, id, home)).join('\n')}
+【わが県の外交】${diploText(g, home)}
+【隣り合う勢力】
+${nbs.map((n) => `- ${pfName(n)}: ${fs[n].ds.length}区画・兵${fs[n].troops}｜${diploText(g, n)}｜わが県への好感 ${num((entOf(g, n) || {}).relation, 0)}`).join('\n') || 'なし'}
+【他県の知事との最近のやり取り】
+${talks || 'なし'}
+【最近の出来事】
+${recentReport(g, 10)}
+【これまでのやり取り】
+${hist || '（はじめて）'}
+知事補佐: ${text}
+
+決まり:
+- 知事補佐の指示の意図をそのまま受け取る（弱めない・すり替えない）。実行できない部分（隣り合っていない、兵が足りない、同盟・不可侵の相手を攻めるなど）は、理由と代案を率直に伝える。
+- 軍の動きは orders にする: attack（隣の他勢力の区画を攻める）／move（隣の自分の区画へ兵を移す）／sea（海に面した区画から、近くの海沿いの区画へ船で上陸。1 回の指示で 1 つまで）。from と to は区画 id、n は兵の数（その区画の兵を超えない。数の指示がなければ、守りを残した妥当な数を決める）。
+- 戦いの結果はゲームが計算する（攻め側の兵 > 守り × 1.25 で占領。県庁は守り ×1.2、橋・トンネル越しや上陸は攻め側が不利）。勝ち目の薄い攻撃を命じられたら、実行はするが危険を一言伝える。
+- 軍事以外の施策（徴兵・物資の調達・宣伝・密偵・防衛工事・産業など）は policy に一文でまとめる（実現できるかは審判が判定する）。
+- 他県との外交（同盟・不可侵・降伏の勧告など）は、知事補佐が相手の知事と直接話して決める。あなたたちは助言だけをし、勝手に外交を決めない。
+- 質問・相談・確認だけで何も実行しないなら advance を false。命令や施策を実行する、または「様子を見る」「時間を進める」なら true。
+- days は実行にかかる日数（1〜7。小競り合いや移動は 1〜3、大きな作戦や様子見は 3〜7）。
+次の JSON だけを返す:
+{"reply": "幹部の返事（実行前の受け答え。2〜4文）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "policy": "", "advance": true, "days": 3}`;
+  }
+  function reportPrompt(g, text, res) {
+    const H = PF[g.pref.home];
+    return `【内政の報告】あなたは${H.full}の暫定政府の幹部たち。知事補佐の指示「${text}」を実行した結果と、その間（${res.days}日間）の各地の動きを報告する。話し方は実務的で、${H.speech}が少し混じる丁寧語。
+【日付】${g.date}
+【結果】（ゲームが計算したもの。ここにない出来事を作らない。勝敗・数字を変えない）
+${res.report.slice(0, 24).map((r) => '- ' + r.text).join('\n') || '大きな動きはなかった'}
+${res.rejected.length ? '【実行できなかった命令】' + res.rejected.join('／') : ''}
+${res.verdict ? `【施策の判定】${{ success: '成功', partial: '一部成功', failure: '失敗' }[res.verdict.outcome]}: ${res.verdict.reason}` : ''}
+【声明】${res.statements.map((s) => `${pfName(s.f)}「${s.text}」`).join('／') || 'なし'}
+【審判の総評】${res.gmNotes || 'なし'}
+次の JSON だけを返す:
+{"report": "幹部からの報告（3〜6文。わが県に関わることを先に、次に周りの大きな動き。最後に、次に考えるべきことを一言）"}`;
+  }
+  function governorPrompt(g, e, text) {
+    const P = g.pref;
+    const f = e.pref;
+    const H = PF[f];
+    const pe = e.persona || {};
+    const hist = arr(g.chats[e.id]).slice(-14).map((m) => `${m.role === 'me' ? 'プレイヤー' : m.role === 'sys' ? '（記録）' : 'あなた'}: ${m.text}`).join('\n');
+    return `【知事】あなたは「都道府県バトルロワイヤル」で、${govName(f)}（${H.full}の暫定政府の首長）を演じる。${pfName(P.home)}の知事補佐（プレイヤー）と、会談・電話・書簡でやり取りしている。
+${warChatContext(g, e)}
+【あなたの人物設定（必ず守る）】性格: ${pe.personality || H.temper}／口調: ${pe.speech || H.speech}／大事にするもの: ${pe.values || H.full + 'の存続'}／絶対にしないこと: ${pe.never || '理由もなく県を明け渡す'}
+【あなたの県の強み】${H.spec}
+【プレイヤーへの好感】${e.relation}（−100〜100）／いまの構え: ${e.stance || '様子見'}
+【覚えていること】${arr(e.memory).slice(-6).join('／') || 'とくになし'}
+【これまでのやり取り】
+${hist || '（はじめて）'}
+プレイヤー: ${text}
+
+決まり:
+- 人物設定の性格・口調を必ず守る。自分の県の利益と生き残りで考える。プレイヤーに好かれるために性格を曲げない。都合のよすぎる約束はしない。
+- プレイヤーの発言の意図を勝手に言い換えない（疑うのは自由だが、それはあなたの推測として話す）。
+- 合意（agreement）は、プレイヤーがはっきり申し出て、あなたが受け入れると決めたときだけ: alliance = 同盟（互いに攻めない味方）／pact = 不可侵の約束（8週間）／merge = あなたの県がプレイヤーの勢力に加わる（降伏・合併。よほど追い詰められたときだけ）／break = あなたがプレイヤーとの同盟・約束を破棄する。条件がまだ満たされていない・迷っている・断るなら none。
+- 2〜5文で答える。はぐらかすだけで終えず、条件を出す・探る・断る・脅すなど、何か一つは話を動かす。
+次の JSON だけを返す:
+{"reply": "${govName(f)}の返事", "relation_delta": -10〜10 の整数, "agreement": "none", "stance": "友好 か 中立 か 警戒 か 敵対", "memo": "この先も覚えておくこと（約束・脅し・取引など。無ければ空文字。30字以内）"}`;
+  }
+
+  // 世界を days 日進める（各県の AI → 審判 → ゲームの計算）。w は書き換えてよい複製
+  async function worldStep(w, smp, opt, playerOrders, policy, days, text) {
+    const P = w.pref;
+    const fs = warFactions(w);
+    const step = w.turn + 1;
+    const rng = warRng(P.seed + step * 7919);
+    const home = P.home;
+    P.stepDays = days;
+    const alive = Object.keys(fs).filter((f) => f !== home && !(P.scen === 'silence' && f === 'tokyo' && P.day < 21));
+    const touched = new Set();
+    playerOrders.forEach((o) => { const t = dId(o && o.to); if (t) touched.add(P.d[t].o); });
+    const nearMe = new Set(fs[home] ? neighborsOf(w, home, fs) : []);
+    const talked = new Set(w.entities.filter((e) => arr(w.chats[e.id]).length).map((e) => e.pref));
+    const score = (f) => (touched.has(f) ? 100 : 0) + (nearMe.has(f) ? 50 : 0) + (talked.has(f) ? 15 : 0) + (P.inbox.some((x) => x.to === f) ? 10 : 0) + fs[f].troops / 50;
+    const ranked = alive.slice().sort((a, b) => score(b) - score(a));
+    const indiv = ranked.slice(0, clamp(num(P.indiv, 4), 2, 12));
+    // 遠くの県は、1 週間に 1 回まとめて動く
+    const batchDue = P.day - num(P.lastBatch, -99) >= 7;
+    const rest = batchDue ? ranked.slice(indiv.length).filter((f) => fs[f].ds.some((id) => DIST[id].adj.some((n) => P.d[n].o !== f)) || P.inbox.some((x) => x.to === f)).slice(0, 30) : [];
+    const tier = w.settings.tier === 'complex' ? 'default' : 'quick';
+    S.warPhase = 'think'; renderWar();
+    const jobs = indiv.map((f) => smp.json(factionPrompt(w, f, fs), opt(tier)).then((r) => ({ f, r }), (err) => ({ f, err })));
+    if (rest.length) jobs.push(smp.json(batchPrompt(w, rest, fs), opt(tier)).then((r) => ({ batch: true, r }), (err) => ({ batch: true, err })));
+    const res = await Promise.all(jobs);
+    if (S.ctl.signal.aborted) throw { code: 'cancelled' };
+    if (res.length && !res.some((x) => !x.err && x.r && typeof x.r === 'object')) throw res[0].err || { code: 'invalid_json' };
+    if (rest.length && res.some((x) => x.batch && !x.err)) P.lastBatch = P.day;
+    const plans = [];
+    res.forEach((x) => {
+      if (x.err || !x.r || typeof x.r !== 'object') return;
+      if (x.batch) arr(x.r.factions).forEach((y) => { const f = pfId(y && y.pref); if (f && rest.includes(f)) plans.push({ f, r: y }); });
+      else plans.push({ f: x.f, r: x.r });
+    });
+    const used = {};
+    const orders = [];
+    const diplo = [];
+    const statements = [];
+    const rejected = [];
+    const messages = [];
+    const take = (f, o) => {
+      const c = checkOrder(w, f, o, used);
+      if (c.err) { if (f === home) rejected.push(c.err); return; }
+      if (c.type === 'sea' || c.type === 'seamove') P.seaUsed[f] = step;
+      used[c.from] = (used[c.from] || 0) + c.n;
+      c.no = orders.length + 1;
+      orders.push(c);
+    };
+    playerOrders.slice(0, 8).forEach((o) => take(home, o));
+    plans.forEach(({ f, r }) => {
+      arr(r.orders).slice(0, 8).forEach((o) => take(f, o));
+      arr(r.diplomacy).slice(0, 4).forEach((o) => { const d = checkDiplo(w, f, o); if (d && d.to !== home) diplo.push(d); });
+      const st = str(r.statement).trim().slice(0, 60);
+      if (st) statements.push({ f, text: st });
+      const mp = str(r.message_to_player).trim().slice(0, 200);
+      if (mp) messages.push({ f, text: mp });
+      const e = entOf(w, f);
+      if (e && str(r.thought).trim()) e.note = str(r.thought).slice(0, 40);
+    });
+    S.warPhase = 'judge'; renderWar();
+    let gm = null;
+    try { gm = await smp.json(gmPrompt(w, orders, diplo, policy, statements), opt(tierOf())); } catch (err) { if (err && err.code === 'cancelled') throw err; }
+    const mods = {};
+    const report = [...arr(P.pre)];
+    P.pre = [];
+    const judged = [];
+    let final = orders;
+    if (gm && typeof gm === 'object') {
+      const off = new Set();
+      arr(gm.verdicts).forEach((v) => {
+        const no = Math.round(num(v && v.no, 0));
+        const o = orders.find((x) => x.no === no);
+        if (!o) return;
+        if (v.ok === false) { off.add(no); judged.push(`${pfName(o.f)}の命令を無効: ${str(v.reason).slice(0, 30)}`); if (o.f === home) rejected.push(`審判が無効にした: ${str(v.reason).slice(0, 30)}`); return; }
+        const m = clamp(num(v.mod, 0), -0.15, 0.15);
+        if (m) { mods[no] = m; judged.push(`${pfName(o.f)}の${dShort(o.to)}攻め: ${m > 0 ? '+' : ''}${Math.round(m * 100)}%（${str(v.reason).slice(0, 30)}）`); }
+      });
+      final = orders.filter((o) => !off.has(o.no));
+    } else judged.push('審判の応答がなかったため、補正なしで計算した');
+    P.lastMoves = [];
+    resolveWar(w, final, mods, rng, report);
+    let verdict = null;
+    const pv = gm && gm.player;
+    if (policy && pv && typeof pv === 'object' && ['success', 'partial', 'failure'].includes(pv.outcome)) {
+      verdict = { outcome: pv.outcome, reason: str(pv.reason).slice(0, 60) };
+      arr(pv.troops).slice(0, 4).forEach((t) => { const id = dId(t && t.district); if (id && P.d[id].o === home) P.d[id].t = Math.max(1, P.d[id].t + clamp(Math.round(num(t.delta, 0)), -10, 8)); });
+      arr(pv.relations).slice(0, 4).forEach((t) => { const f = pfId(t && t.pref); if (f && f !== home) relAdd(w, f, clamp(Math.round(num(t.delta, 0)), -10, 10)); });
+    }
+    diplo.forEach((d) => applyDiplo(w, d, report));
+    P.inbox = P.inbox.filter((x) => x.day == null || x.day >= P.day - 14);
+    // 兵の補充（日数ぶん。端数は決定的な乱数で）
+    DIST_IDS.forEach((id) => {
+      const r = P.d[id]; const D = DIST[id]; const cap = D.prod * WAR.maxT;
+      const add = (D.prod * days) / 7;
+      const n = Math.floor(add) + (rng() < add - Math.floor(add) ? 1 : 0);
+      if (r.t < cap) r.t = Math.min(cap, r.t + n);
+    });
+    const after = warFactions(w);
+    Object.keys(fs).forEach((f) => {
+      if (after[f]) return;
+      const e = entOf(w, f);
+      if (e) e.status = '滅亡';
+      P.alliances.forEach((a) => (a.members = a.members.filter((m) => m !== f)));
+      P.pacts = P.pacts.filter((p) => p.a !== f && p.b !== f);
+      P.inbox = P.inbox.filter((x) => x.from !== f && x.to !== f);
+      report.push({ k: 'fall', text: `${pfName(f)}勢力が滅亡した`, bad: f === home });
+    });
+    P.alliances = P.alliances.filter((a) => a.members.length > 1);
+    w.turn = step;
+    P.day += days;
+    w.date = warDate(P.day);
+    syncRegions(w);
+    // 他県の知事からの連絡（その知事との会話に届く）
+    const changed = [];
+    messages.slice(0, 3).forEach(({ f, text: t }) => {
+      const e = entOf(w, f);
+      if (!e || !after[f]) return;
+      pushMsg(w, e.id, { role: 'them', text: t });
+      P.unread = { ...(P.unread || {}), [e.id]: true };
+      changed.push(e.id);
+      report.push({ k: 'diplo', text: `${govName(f)}から連絡が届いた`, good: true });
+    });
+    report.forEach((r) => {
+      Object.keys(fs).forEach((f) => { if (f !== home && r.text.includes(PF[f].full)) { const e = entOf(w, f); if (e && (r.k === 'diplo' || r.k === 'fall' || (r.k === 'battle' && r.text.includes(pfName(home))))) e.memory = [...arr(e.memory), `${w.date}: ${r.text.slice(0, 40)}`].slice(-8); } });
+    });
+    report.sort((a, b) => (b.good || b.bad ? 1 : 0) - (a.good || a.bad ? 1 : 0));
+    const myN = (after[home] || { ds: [] }).ds.length;
+    const out = { days, report, statements: statements.slice(0, 12), judged, verdict, rejected, gmNotes: gm ? str(gm.notes).slice(0, 120) : '', changed, myN };
+    w.log.push({ t: 'war', turn: step, date: w.date, days, note: text.slice(0, 200), report, statements: out.statements, judged, verdict, rejected, gmNotes: out.gmNotes, headline: '', story: '', mine: myN });
+    if (myN === DIST_IDS.length) { w.status = 'ended'; w.log.push({ t: 'end', title: '日本統一', text: `${pfName(home)}のもとに、全国のすべての区画がひとつになった。割れた日本は、あなたの手で再び一つの国になった。` }); }
+    else if (!myN) { w.status = 'ended'; w.log.push({ t: 'end', title: `${pfName(home)}の滅亡`, text: `最後の拠点を失い、${pfName(home)}の政府は消えた。` }); }
+    return out;
+  }
+  // 知事との合意をゲームに反映する
+  function applyAgreement(g, f, kind) {
+    const P = g.pref;
+    const home = P.home;
+    if (kind === 'alliance' && !allied(g, home, f)) return `同盟が成立した（${joinAlliance(g, home, f)}）`;
+    if (kind === 'pact' && !allied(g, home, f) && !pacted(g, home, f)) { P.pacts.push({ a: home, b: f, until: P.day + 56 }); return `不可侵の約束が成立した（${warDate(P.day + 56)}まで）`; }
+    if (kind === 'merge') {
+      const n = DIST_IDS.filter((id) => P.d[id].o === f);
+      if (!n.length) return '';
+      n.forEach((id) => (P.d[id].o = home));
+      const e = entOf(g, f); if (e) e.status = '滅亡';
+      P.alliances.forEach((a) => (a.members = a.members.filter((m) => m !== f)));
+      P.alliances = P.alliances.filter((a) => a.members.length > 1);
+      P.pacts = P.pacts.filter((p) => p.a !== f && p.b !== f);
+      syncRegions(g);
+      return `${pfName(f)}があなたの勢力に加わった（${n.length}区画）`;
+    }
+    if (kind === 'break' && (allied(g, home, f) || pacted(g, home, f))) {
+      P.alliances.forEach((a) => { if (a.members.includes(f) && a.members.includes(home)) a.members = a.members.filter((m) => m !== f); });
+      P.alliances = P.alliances.filter((a) => a.members.length > 1);
+      P.pacts = P.pacts.filter((p) => !((p.a === f && p.b === home) || (p.a === home && p.b === f)));
+      return `${pfName(f)}があなたとの約束を破棄した`;
+    }
+    return '';
+  }
+  async function sendWar(text) {
+    text = str(text).trim();
+    if (!text || S.busy || !S.G || S.G.status !== 'playing') return;
+    const who = S.wwith || NAISEI;
     const smp = await getSample();
-    if (!smp) { S.toast = NO_AI; return renderWar(); }
+    if (!smp) { S.toast = NO_AI; S.wdraft = text; return renderWar(); }
     const base = clone(S.G);
     const w = clone(S.G);
-    const P = w.pref;
-    const note = str(P.note).trim();
-    S.busy = true; S.toast = ''; S.warPhase = 'think'; S.wsel = null; S.wtgt = null; renderWar();
+    pushMsg(w, who, { role: 'me', text: text.slice(0, 600) });
+    S.G = w; S.busy = true; S.toast = ''; S.warPhase = who === NAISEI ? 'naisei' : 'talk';
+    renderWar();
     S.ctl = new AbortController();
     const opt = (tier) => ({ signal: S.ctl.signal, cache: false, modelTier: tier });
+    const changed = new Set([who]);
     try {
-      const fs = warFactions(w);
-      const turn = w.turn + 1;
-      const rng = warRng(P.seed + turn * 7919);
-      const home = P.home;
-      // 個別に考える県を選ぶ（プレイヤーが関わる県 → 隣の県 → 申し入れが届いている県 → 大きい県）
-      const alive = Object.keys(fs).filter((f) => f !== home && !(P.scen === 'silence' && f === 'tokyo' && turn <= 3));
-      const touched = new Set();
-      arr(P.orders).forEach((o) => { if (o.to && DIST[o.to]) touched.add(P.d[o.to].o); if (o.type === 'propose') touched.add(o.to); });
-      const nearMe = new Set(fs[home] ? neighborsOf(w, home, fs) : []);
-      const score = (f) => (touched.has(f) ? 100 : 0) + (nearMe.has(f) ? 50 : 0) + (P.inbox.some((x) => x.to === f) ? 20 : 0) + fs[f].troops / 50;
-      const ranked = alive.slice().sort((a, b) => score(b) - score(a));
-      const indiv = ranked.slice(0, clamp(num(P.indiv, 6), 2, 12));
-      const rest = ranked.slice(indiv.length).filter((f) => fs[f].ds.some((id) => DIST[id].adj.some((n) => P.d[n].o !== f)) || P.inbox.some((x) => x.to === f)).slice(0, 30);
-      const tier = w.settings.tier === 'complex' ? 'default' : 'quick';
-      const jobs = indiv.map((f) => smp.json(factionPrompt(w, f, fs), opt(tier)).then((r) => ({ f, r }), (err) => ({ f, err })));
-      if (rest.length) jobs.push(smp.json(batchPrompt(w, rest, fs), opt(tier)).then((r) => ({ batch: true, r }), (err) => ({ batch: true, err })));
-      const res = await Promise.all(jobs);
-      if (S.ctl.signal.aborted) throw { code: 'cancelled' };
-      const okN = res.filter((x) => !x.err && x.r && typeof x.r === 'object').length;
-      if (!okN && res.length) throw res[0].err || { code: 'invalid_json' };
-      // 命令を集めて確かめる
-      const plans = [];
-      res.forEach((x) => {
-        if (x.err || !x.r || typeof x.r !== 'object') return;
-        if (x.batch) arr(x.r.factions).forEach((y) => { const f = pfId(y && y.pref); if (f && rest.includes(f)) plans.push({ f, r: y, batch: true }); });
-        else plans.push({ f: x.f, r: x.r });
-      });
-      const used = {};
-      const orders = [];
-      const diplo = [];
-      const statements = [];
-      const rejected = [];
-      const take = (f, o) => {
-        const c = checkOrder(w, f, o, used);
-        if (c.err) { if (f === home) rejected.push(c.err); return; }
-        if (c.type === 'sea' || c.type === 'seamove') P.seaUsed[f] = turn;
-        used[c.from] = (used[c.from] || 0) + c.n;
-        c.no = orders.length + 1;
-        orders.push(c);
-      };
-      arr(P.orders).forEach((o) => { if (['attack', 'move', 'sea'].includes(o.type)) take(home, o); else { const d = checkDiplo(w, home, o); if (d) diplo.push(d); } });
-      plans.forEach(({ f, r }) => {
-        arr(r.orders).slice(0, 8).forEach((o) => take(f, o));
-        arr(r.diplomacy).slice(0, 4).forEach((o) => { const d = checkDiplo(w, f, o); if (d) diplo.push(d); });
-        const st = str(r.statement).trim().slice(0, 60);
-        if (st) statements.push({ f, text: st });
-        const e = entOf(w, f);
-        if (e && str(r.thought).trim()) e.note = str(r.thought).slice(0, 40);
-      });
-      // 審判
-      S.warPhase = 'judge'; renderWar();
-      let gm = null;
-      try { gm = await smp.json(gmPrompt(w, orders, diplo, note, statements), opt(tierOf())); } catch (err) { if (err && err.code === 'cancelled') throw err; }
-      const mods = {};
-      const report = [];
-      const judged = [];
-      let final = orders;
-      if (gm && typeof gm === 'object') {
-        const off = new Set();
-        arr(gm.verdicts).forEach((v) => {
-          const no = Math.round(num(v && v.no, 0));
-          const o = orders.find((x) => x.no === no);
-          if (!o) return;
-          if (v.ok === false) { off.add(no); judged.push(`#${no} ${pfName(o.f)}の命令を無効: ${str(v.reason).slice(0, 30)}`); return; }
-          const m = clamp(num(v.mod, 0), -0.15, 0.15);
-          if (m) { mods[no] = m; judged.push(`${pfName(o.f)}の${dShort(o.to)}攻め: ${m > 0 ? '+' : ''}${Math.round(m * 100)}%（${str(v.reason).slice(0, 30)}）`); }
-        });
-        final = orders.filter((o) => !off.has(o.no));
-      } else judged.push('審判の応答がなかったため、今週は補正なしで計算した');
-      P.lastMoves = [];
-      report.push(...arr(P.pre));
-      P.pre = [];
-      resolveWar(w, final, mods, rng, report);
-      // プレイヤーの特別な行動の判定
-      let verdict = null;
-      const pv = gm && gm.player;
-      if (note && pv && typeof pv === 'object' && ['success', 'partial', 'failure'].includes(pv.outcome)) {
-        verdict = { outcome: pv.outcome, reason: str(pv.reason).slice(0, 60) };
-        arr(pv.troops).slice(0, 4).forEach((t) => { const id = dId(t && t.district); if (id && P.d[id].o === home) P.d[id].t = Math.max(1, P.d[id].t + clamp(Math.round(num(t.delta, 0)), -10, 8)); });
-        arr(pv.relations).slice(0, 4).forEach((t) => { const f = pfId(t && t.pref); if (f && f !== home) relAdd(w, f, clamp(Math.round(num(t.delta, 0)), -10, 10)); });
+      if (who === NAISEI) {
+        const r = await smp.json(naiseiPrompt(base, text), opt(tierOf()));
+        if (!r || typeof r !== 'object' || !str(r.reply).trim()) throw { code: 'invalid_json' };
+        pushMsg(w, NAISEI, { role: 'them', text: str(r.reply).slice(0, 600) });
+        if (r.advance !== false) {
+          const res = await worldStep(w, smp, opt, arr(r.orders), str(r.policy).trim().slice(0, 200), clamp(Math.round(num(r.days, 3)), 1, 7), text);
+          res.changed.forEach((id) => changed.add(id));
+          S.warPhase = 'report'; renderWar();
+          let rep = null;
+          try { rep = await smp.json(reportPrompt(w, text, res), opt('quick')); } catch (err) { if (err && err.code === 'cancelled') throw err; }
+          const lines = res.report.filter((x) => x.good || x.bad).slice(0, 8).map((x) => ({ text: x.text, good: !!x.good, bad: !!x.bad }));
+          const body = rep && str(rep.report).trim() ? str(rep.report).slice(0, 800) : res.report.slice(0, 5).map((x) => x.text).join('。');
+          pushMsg(w, NAISEI, { role: 'sys', text: body, lines, days: res.days, verdict: res.verdict, rejected: res.rejected.slice(0, 4) });
+          w.chronicle.push(`${w.turn}｜${w.date}｜${text.slice(0, 30)} → ${res.report.slice(0, 2).map((x) => x.text).join('／').slice(0, 60)}`);
+          const end = w.log[w.log.length - 1];
+          if (end && end.t === 'end') pushMsg(w, NAISEI, { role: 'sys', text: `【${end.title}】${end.text}` });
+        }
+      } else {
+        const e = w.entities.find((x) => x.id === who);
+        if (!e || e.status === '滅亡') throw { code: 'invalid_json' };
+        const be = base.entities.find((x) => x.id === who);
+        const r = await smp.json(governorPrompt(base, be, text), opt(tierOf()));
+        if (!r || typeof r !== 'object' || !str(r.reply).trim()) throw { code: 'invalid_json' };
+        pushMsg(w, who, { role: 'them', text: str(r.reply).slice(0, 600) });
+        e.relation = clamp(e.relation + clamp(Math.round(num(r.relation_delta, 0)), -10, 10), -100, 100);
+        if (['友好', '中立', '警戒', '敵対'].includes(r.stance)) e.stance = r.stance;
+        if (str(r.memo).trim()) e.memory = [...arr(e.memory), `${w.date}の会談: ${str(r.memo).slice(0, 40)}`].slice(-8);
+        const done = applyAgreement(w, e.pref, str(r.agreement));
+        if (done) {
+          pushMsg(w, who, { role: 'sys', text: done });
+          w.pref.pre = [...arr(w.pref.pre), { k: 'diplo', text: done, good: str(r.agreement) !== 'break', bad: str(r.agreement) === 'break' }];
+          w.chronicle.push(`${w.turn}｜${w.date}｜${govName(e.pref)}との会談: ${done}`);
+          e.memory = [...arr(e.memory), `${w.date}: ${done}`].slice(-8);
+          if (str(r.agreement) === 'merge') { S.wwith = NAISEI; changed.add(NAISEI); }
+        }
       }
-      diplo.forEach((d) => applyDiplo(w, d, report));
-      P.inbox = P.inbox.filter((x) => x.turn >= turn - 1);
-      reinforce(w);
-      // 滅亡と勝敗
-      const after = warFactions(w);
-      Object.keys(fs).forEach((f) => {
-        if (after[f]) return;
-        const e = entOf(w, f);
-        if (e) e.status = '滅亡';
-        P.alliances.forEach((a) => (a.members = a.members.filter((m) => m !== f)));
-        P.pacts = P.pacts.filter((p) => p.a !== f && p.b !== f);
-        P.inbox = P.inbox.filter((x) => x.from !== f && x.to !== f);
-        report.push({ k: 'fall', text: `${pfName(f)}勢力が滅亡した`, bad: f === home });
-      });
-      P.alliances = P.alliances.filter((a) => a.members.length > 1);
-      w.turn = turn;
-      P.day += WAR.weekDays;
-      w.date = warDate(P.day);
-      syncRegions(w);
-      // 人物の記憶（自分に関わる大きな出来事）
-      report.forEach((r) => {
-        Object.keys(fs).forEach((f) => { if (f !== home && r.text.includes(PF[f].full)) { const e = entOf(w, f); if (e && (r.k === 'diplo' || r.k === 'fall' || (r.k === 'battle' && r.text.includes(pfName(home))))) e.memory = [...arr(e.memory), `${turn}手目: ${r.text.slice(0, 40)}`].slice(-8); } });
-      });
-      // 記者
-      S.warPhase = 'news'; renderWar();
-      let news = null;
-      try { news = await smp.json(narratorPrompt(w, report, statements, gm && str(gm.notes)), opt('quick')); } catch (err) { if (err && err.code === 'cancelled') throw err; }
-      const myN = (after[home] || { ds: [] }).ds.length;
-      report.sort((a, b) => (b.good || b.bad ? 1 : 0) - (a.good || a.bad ? 1 : 0));
-      w.log.push({ t: 'war', turn, date: w.date, note, orders: arr(P.orders).map(orderText), rejected, report, statements: statements.slice(0, 12), judged, verdict, gmNotes: gm ? str(gm.notes).slice(0, 120) : '', headline: news ? str(news.headline).slice(0, 40) : '', story: news ? str(news.story).slice(0, 600) : '', mine: myN });
-      w.chronicle.push(`${turn}｜${w.date}｜${news && news.headline ? str(news.headline).slice(0, 40) : report.slice(0, 2).map((r) => r.text).join('／').slice(0, 60)}`);
-      P.orders = [];
-      P.note = '';
-      if (myN === DIST_IDS.length) { w.status = 'ended'; w.log.push({ t: 'end', title: '日本統一', text: `${pfName(home)}のもとに、全国のすべての区画がひとつになった。割れた日本は、あなたの手で再び一つの国になった。` }); }
-      else if (!myN) { w.status = 'ended'; w.log.push({ t: 'end', title: `${pfName(home)}の滅亡`, text: `最後の拠点を失い、${pfName(home)}の政府は消えた。` }); }
       S.G = w;
-      S.wtab = 'log';
       save();
+      changed.forEach((id) => save({ chat: id }));
     } catch (err) {
       S.G = base;
+      S.wdraft = text;
       if (!(err && err.code === 'cancelled')) S.toast = aiMsg(err);
     }
     S.busy = false; S.warPhase = '';
     renderWar();
   }
+
+  // ---------- 画面（地図＋会話）----------
   function warChatContext(g, e) {
     const P = g.pref;
     const fs = warFactions(g);
@@ -1637,7 +1835,7 @@ ${report.map((r) => '- ' + r.text).join('\n') || '大きな戦いはなかった
     return `【世界】2026年4月1日、日本は47の都道府県に割れ、各県の暫定政府が統一を争っている。今は${g.date}。
 【プレイヤー】${pfName(P.home)}の知事補佐（${me.ds.length}区画・兵${me.troops}）
 【${e.name}の勢力】${it.ds.length}区画・兵${it.troops}｜${diploText(g, f)}｜隣り合う勢力: ${fs[f] ? neighborsOf(g, f, fs).map((n) => pfName(n)).join('・') : 'なし（滅亡）'}
-【先週の出来事】
+【最近の出来事】
 ${recentReport(g, 8)}`;
   }
   function orderText(o) {
@@ -1645,9 +1843,6 @@ ${recentReport(g, 8)}`;
     if (o.type === 'break') return `${pfName(o.with)}との約束を破棄する`;
     return `${{ attack: '攻撃', move: '移動', sea: '海から上陸' }[o.type]}: ${dShort(o.from)} → ${dShort(o.to)}（兵${o.n}）`;
   }
-
-  // ---------- 画面 ----------
-  const WTABS = [['orders', 'bolt', '命令'], ['diplo', 'people', '外交'], ['log', 'book', '戦況'], ['rank', 'chart', '勢力']];
   function warView(el) {
     const r = el.getBoundingClientRect();
     const asp = r.height && r.width ? r.height / r.width : 1;
@@ -1792,106 +1987,15 @@ ${recentReport(g, 8)}`;
     svg.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * 0.0015)); }, { passive: false });
     return zoomAt;
   }
-  function warTap(id) {
-    const g = S.G;
-    const P = g.pref;
-    if (!id) { S.wsel = null; S.wtgt = null; return renderWar(); }
-    const sel = S.wsel;
-    if (sel && sel !== id && P.d[sel].o === P.home && !S.busy && (DIST[sel].adj.includes(id) || (seaReach(sel, id) && P.seaUsed[P.home] !== g.turn + 1))) {
-      S.wtgt = id;
-      S.wn = null;
-    } else { S.wsel = id; S.wtgt = null; }
-    S.wtab = 'sel';
-    renderWar();
-  }
-  function warAvail(g, from) {
-    const used = arr(g.pref.orders).filter((o) => o.from === from).reduce((s, o) => s + num(o.n, 0), 0);
-    return g.pref.d[from].t - used;
-  }
-  function warSelPanel(g) {
-    const P = g.pref;
-    const home = P.home;
-    const fs = warFactions(g);
-    const id = S.wsel;
-    if (!id) return '<p class="muted" style="margin:0">地図の区画を押すと、くわしい情報が出ます。自分の区画を押してから隣の区画を押すと、攻撃・移動の命令を出せます。</p>';
-    const D = DIST[id];
-    const r = P.d[id];
-    const own = r.o === home;
-    const head = `<div class="row"><span class="swatch" style="background:${factionColor(r.o, home)}"></span><b style="font-size:17px">${esc(dShort(id))}</b><span class="badge ${own ? 'success' : 'partial'}">${own ? 'あなたの区画' : esc(pfName(r.o)) + '勢力'}</span></div>
-      <div class="muted">兵 ${r.t}／補充 +${D.prod}/週／人口 約${D.pop}万人${D.cap ? '／県庁所在地（守りやすい）' : ''}${D.sea ? '／海に面する' : '／内陸'}</div>`;
-    if (S.wtgt) {
-      const t = S.wtgt;
-      const tr = P.d[t];
-      const adj = D.adj.includes(t);
-      const type = tr.o === home ? (adj ? 'move' : 'sea') : adj ? 'attack' : 'sea';
-      const avail = warAvail(g, id);
-      const n = clamp(S.wn == null ? Math.max(1, Math.floor(avail * 0.7)) : S.wn, 1, Math.max(1, avail));
-      const chk = checkOrder(g, home, { type, from: id, to: t, n }, Object.fromEntries([[id, r.t - avail]]));
-      const verb = { attack: '攻撃する', move: '兵を移す', sea: tr.o === home ? '海から兵を移す' : '海から上陸する' }[type];
-      const est = tr.o !== home ? `守り ${tr.t}${DIST[t].cap ? '（県庁）' : ''}。勝つにはおよそ ${Math.ceil(tr.t * WAR.def * (DIST[t].cap ? WAR.capDef : 1) / ((type === 'sea' ? WAR.seaPen : 1) * (D.links[t] ? WAR.linkPen : 1)))} 以上の兵が目安。` : '';
-      return `${head}<div class="ordbox"><b>${esc(dShort(id))} → ${esc(dShort(t))}（${esc(pfName(tr.o))}）</b>
-        <div class="muted">${est}${D.links[t] ? `${esc(D.links[t])}を越える（攻め側が不利）。` : ''}${type === 'sea' ? '船で渡る（1週に1回・攻め側が不利）。' : ''}</div>
-        ${chk.err ? `<div class="toast">${esc(chk.err)}</div>` : `<label class="nrow">出す兵 <input type="range" id="wn" min="1" max="${Math.max(1, avail)}" value="${n}"><b id="wnv">${n}</b> / ${avail}</label>
-        <div class="row"><button class="btn primary" id="wadd">${ic('bolt')}${verb}（命令に追加）</button><button class="btn" id="wcancel">やめる</button></div>`}</div>`;
-    }
-    if (own) {
-      const avail = warAvail(g, id);
-      const enemies = D.adj.filter((n) => P.d[n].o !== home);
-      return `${head}<div class="muted">出せる兵: ${avail}。隣の区画を押すと命令を作れます${D.sea ? '（海に面しているので、近くの海沿いの区画へ上陸もできます）' : ''}。</div>
-        ${enemies.length ? `<div class="quick">${enemies.map((n) => `<button data-wt="${n}">${esc(dShort(n))}（${esc(PF[P.d[n].o].short)}・兵${P.d[n].t}）</button>`).join('')}</div>` : ''}`;
-    }
-    const f = r.o;
-    const e = entOf(g, f);
-    const st = allied(g, home, f) ? '同盟' : pacted(g, home, f) ? '不可侵' : 'なし';
-    return `${head}<div class="muted">${esc(pfName(f))}勢力: ${fs[f].ds.length}区画・兵${fs[f].troops}／約束: ${st}${e ? `／あなたへの好感 ${e.relation}` : ''}</div>
-      <div style="font-size:14px">強み: ${esc(PF[D.pref].spec)}</div>
-      ${warDiploBtns(g, f)}`;
-  }
-  function warDiploBtns(g, f) {
-    const P = g.pref;
-    const e = entOf(g, f);
-    const has = (kind) => arr(P.orders).some((o) => o.type === 'propose' && o.to === f && o.kind === kind);
-    const b = [];
-    if (!allied(g, P.home, f)) b.push(`<button data-wp="${f}|alliance" ${has('alliance') ? 'disabled' : ''}>${ic('people')}同盟を申し込む</button>`);
-    if (!allied(g, P.home, f) && !pacted(g, P.home, f)) b.push(`<button data-wp="${f}|pact" ${has('pact') ? 'disabled' : ''}>${ic('board')}不可侵を申し込む</button>`);
-    b.push(`<button data-wp="${f}|merge" ${has('merge') ? 'disabled' : ''}>${ic('bolt')}降伏を勧告</button>`);
-    if (allied(g, P.home, f) || pacted(g, P.home, f)) b.push(`<button data-wb="${f}">約束を破棄</button>`);
-    if (e && e.status !== '滅亡') b.push(`<button data-wc="${esc(e.id)}">${ic('chat')}代表と話す</button>`);
-    return `<div class="quick">${b.join('')}</div>`;
-  }
-  function warOrdersPanel(g) {
-    const P = g.pref;
-    const list = arr(P.orders).map((o, i) => `<div class="orow"><span>${esc(orderText(o))}</span><button data-wdel="${i}" aria-label="取り消す">✕</button></div>`).join('');
-    return `<div class="muted" style="font-size:13px">命令は「ターン終了」を押したときに、全勢力の命令と同時に実行されます。</div>
-      ${list || '<p class="muted" style="margin:0">まだ命令はありません。地図で自分の区画を押してから、隣の区画を押してください。</p>'}
-      <label class="fld" style="gap:4px"><span style="font-weight:700;font-size:14px">方針・特別な行動（任意・審判が審査します）</span>
-      <textarea id="wnote" rows="2" maxlength="400" placeholder="例: 港の漁船を集めて補給線を作る／隣県に密偵を送る">${esc(P.note || '')}</textarea></label>
-      <label class="selrow">${ic('spark')}<b>自分で考える県の数</b><select id="windiv">${[4, 6, 8, 12].map((n) => `<option value="${n}" ${num(P.indiv, 6) === n ? 'selected' : ''}>${n}県（残りはまとめて 1 回）</option>`).join('')}</select></label>`;
-  }
-  function warDiploPanel(g) {
-    const P = g.pref;
-    const fs = warFactions(g);
-    const inbox = P.inbox.filter((x) => x.to === P.home && fs[x.from]).map((x) => `<div class="box" style="display:grid;gap:6px"><div><b>${esc(pfName(x.from))}</b>から ${KIND_NAME[x.kind]}</div>${x.text ? `<div style="font-size:14px">「${esc(x.text)}」</div>` : ''}<div class="row"><button class="btn primary" data-wr="${x.id}|1">受ける</button><button class="btn" data-wr="${x.id}|0">断る</button></div></div>`).join('');
-    const mine = P.alliances.find((a) => a.members.includes(P.home));
-    const near = new Set(fs[P.home] ? neighborsOf(g, P.home, fs) : []);
-    const rows = Object.values(fs).filter((f) => f.id !== P.home).sort((a, b) => (near.has(b.id) - near.has(a.id)) || b.troops - a.troops).map((f) => {
-      const e = entOf(g, f.id);
-      const st = allied(g, P.home, f.id) ? '<span class="badge success">同盟</span>' : pacted(g, P.home, f.id) ? '<span class="badge partial">不可侵</span>' : '';
-      return `<details class="frow"><summary><span class="swatch" style="background:${factionColor(f.id, P.home)}"></span><b>${esc(pfName(f.id))}</b>${near.has(f.id) ? '<span class="muted">隣</span>' : ''}${st}<span class="sp"></span><span class="muted">${f.ds.length}区画・兵${f.troops}・好感${e ? e.relation : 0}</span></summary>${warDiploBtns(g, f.id)}</details>`;
-    }).join('');
-    return `${inbox ? `<p class="sec" style="margin:0">あなたへの申し入れ</p>${inbox}` : ''}
-      <div class="muted" style="font-size:13px">あなたの同盟: ${mine ? esc(mine.name) + '（' + mine.members.map((m) => esc(PF[m].short)).join('・') + '）' : 'なし'}。申し入れは「ターン終了」で相手の AI に届き、相手が性格と損得で返事を決めます。</div>
-      <div class="flist">${rows}</div>`;
-  }
   function warLogPanel(g) {
     const items = g.log.filter((l) => l.t === 'war' || l.t === 'intro' || l.t === 'end').slice(-30).reverse();
     return items.map((l) => {
       if (l.t === 'intro') return `<div class="story"><div class="narr">${esc(l.text)}</div></div>`;
       if (l.t === 'end') return `<div class="end"><span class="muted">終幕</span><h3>${esc(l.title)}</h3><div>${esc(l.text)}</div></div>`;
       const vb = l.verdict ? `<div class="verdict"><span class="badge ${l.verdict.outcome}">${{ success: '成功', partial: '一部成功', failure: '失敗' }[l.verdict.outcome]}</span>${esc(l.verdict.reason)}</div>` : '';
-      return `<div class="story wrep"><div class="heads"><span class="datechip">${ic('clock')}${esc(l.date)}</span><span class="muted">${l.turn}週目・あなたの区画 ${l.mine}</span></div>
+      return `<div class="story wrep"><div class="heads"><span class="datechip">${ic('clock')}${esc(l.date)}</span><span class="muted">${l.days ? l.days + '日間・' : ''}あなたの区画 ${l.mine}</span></div>
         ${l.headline ? `<h4 class="hl">${esc(l.headline)}</h4>` : ''}${l.story ? `<div class="narr">${esc(l.story).replace(/「([^」\n]{1,40})」/g, '<em>「$1」</em>')}</div>` : ''}
-        ${l.note ? `<div class="basis"><b>あなたの方針</b>${esc(l.note)}</div>${vb}` : ''}
+        ${l.note ? `<div class="basis"><b>あなたの指示</b>${esc(l.note)}</div>${vb}` : ''}
         <div class="evlist">${arr(l.report).map((r) => `<div class="${r.good ? 'good' : r.bad ? 'bad' : ''}">${{ battle: '⚔', diplo: '✉', fall: '☠' }[r.k] || '・'} ${esc(r.text)}</div>`).join('') || '<div class="muted">大きな戦いはなかった。</div>'}</div>
         ${arr(l.statements).length ? `<div class="events"><h4>声明</h4>${l.statements.map((s) => `<div><b>${esc(PF[s.f] ? PF[s.f].short : s.f)}</b>「${esc(s.text)}」</div>`).join('')}</div>` : ''}
         ${arr(l.judged).length || l.gmNotes ? `<div class="events"><h4>審判の審査</h4>${l.gmNotes ? `<div>${esc(l.gmNotes)}</div>` : ''}${arr(l.judged).map((j) => `<div class="muted">${esc(j)}</div>`).join('')}</div>` : ''}
@@ -1905,40 +2009,94 @@ ${recentReport(g, 8)}`;
     const ranking = list.slice(0, 15).map((f, i) => `<div class="row" style="gap:8px"><span class="muted" style="width:1.6em">${i + 1}</span><span class="swatch" style="background:${factionColor(f.id, P.home)}"></span><b style="flex:1">${esc(pfName(f.id))}${f.id === P.home ? '（あなた）' : ''}</b><span class="muted">${f.ds.length}区画・兵${f.troops}</span></div>`).join('');
     const al = P.alliances.length ? P.alliances.map((a) => `<div><b>${esc(a.name)}</b><span class="muted">　${a.members.map((m) => esc(PF[m].short)).join('・')}</span></div>`).join('') : '<p class="muted" style="margin:0">いまは同盟はない。</p>';
     return `<div class="muted">生き残り ${list.length} 勢力／全 ${DIST_IDS.length} 区画</div><div class="box" style="display:grid;gap:6px">${ranking}</div><p class="sec" style="margin:0">同盟</p><div class="box" style="display:grid;gap:4px;font-size:14px">${al}</div>
-      <div class="muted" style="font-size:12px">地図: 色 = 支配している勢力。斜線 = もとの県とは別の勢力が支配。太い線 = 県境。点線 = 橋・トンネル。赤い矢印 = 先週の攻撃。白い矢印 = あなたの命令。沖縄は左上の枠に拡大。</div>`;
+      <label class="selrow">${ic('spark')}<b>1 回の行動で個別に考える県</b><select id="windiv">${[2, 4, 6, 8].map((n) => `<option value="${n}" ${num(P.indiv, 4) === n ? 'selected' : ''}>${n}県</option>`).join('')}</select></label>
+      <div class="muted" style="font-size:12px">あなたに関わる県・隣の県から順に、それぞれ別の AI が考えます。遠くの県は 1 週間に 1 回まとめて動きます。数を増やすと待ち時間が長くなります。</div>
+      <div class="muted" style="font-size:12px">地図: 色 = 支配している勢力。金色の縁 = あなたの区画。斜線 = もとの県とは別の勢力が支配。太い線 = 県境。点線 = 橋・トンネル。赤い矢印 = 直前の攻撃。沖縄は左上の枠に拡大。</div>`;
+  }
+  function warTap(id) {
+    S.wsel = id || null;
+    S.wtgt = null;
+    renderWar();
+  }
+  // 話す相手の一覧（内政 → 未読 → 最近話した → 隣の県）
+  function warPartners(g) {
+    const P = g.pref;
+    const fs = warFactions(g);
+    const near = new Set(fs[P.home] ? neighborsOf(g, P.home, fs) : []);
+    const last = (e) => { const l = arr(g.chats[e.id]); return l.length ? g.chats[e.id].length + 1000 : 0; };
+    return g.entities.filter((e) => e.pref && fs[e.pref])
+      .map((e) => [((P.unread || {})[e.id] ? 1e6 : 0) + last(e) + (near.has(e.pref) ? 100 : 0), e])
+      .sort((a, b) => b[0] - a[0]).map(([, e]) => e);
+  }
+  function warMsgs(g, who) {
+    const P = g.pref;
+    let list = arr(g.chats[who]);
+    const intro = who === NAISEI ? `<div class="wm sys"><b>はじめに</b><div>${esc(g.intro)}</div></div>` : '';
+    const e = who !== NAISEI ? g.entities.find((x) => x.id === who) : null;
+    const hello = e && !list.length ? `<p class="muted" style="margin:0">${esc(govName(e.pref))}と、会談・電話・書簡でやり取りできます。同盟・不可侵・降伏の勧告なども、文章でそのまま持ちかけてください。合意すると地図に反映されます。会話では時間は進みません。</p>` : '';
+    const name = who === NAISEI ? '幹部' : e ? govName(e.pref) : '';
+    const body = list.map((m) => {
+      if (m.role === 'me') return `<div class="wm me">${esc(m.text)}</div>`;
+      if (m.role === 'sys') {
+        const vb = m.verdict ? `<div class="verdict"><span class="badge ${m.verdict.outcome}">${{ success: '成功', partial: '一部成功', failure: '失敗' }[m.verdict.outcome]}</span>${esc(m.verdict.reason)}</div>` : '';
+        return `<div class="wm sys">${m.days ? `<span class="who">${esc(m.date)}・${m.days}日が過ぎた</span>` : ''}<div>${esc(m.text)}</div>${vb}${arr(m.lines).length ? `<div class="evlist">${m.lines.map((x) => `<div class="${x.good ? 'good' : x.bad ? 'bad' : ''}">${esc(x.text)}</div>`).join('')}</div>` : ''}${arr(m.rejected).length ? `<div class="muted" style="font-size:13px">実行できなかった: ${m.rejected.map(esc).join('／')}</div>` : ''}</div>`;
+      }
+      return `<div class="wm them"><span class="who">${esc(name)}</span>${esc(m.text)}</div>`;
+    }).join('');
+    return intro + hello + body;
   }
   function renderWar() {
     const g = S.G;
     if (!g) return renderTitle();
     ensureWar(g);
     const P = g.pref;
+    if (S.warFor !== g.id) { S.warFor = g.id; S.wpanel = null; S.wvb = null; S.wsel = null; S.wtgt = null; S.wwith = NAISEI; S.wbig = false; }
+    const who = S.wwith && (S.wwith === NAISEI || g.entities.some((e) => e.id === S.wwith && e.status !== '滅亡')) ? S.wwith : NAISEI;
+    S.wwith = who;
+    if (P.unread && P.unread[who]) { delete P.unread[who]; }
     const fs = warFactions(g);
     const me = fs[P.home] || { ds: [], troops: 0 };
     const rank = Object.values(fs).sort((a, b) => b.ds.length - a.ds.length || b.troops - a.troops).findIndex((f) => f.id === P.home) + 1;
     const ended = g.status !== 'playing';
-    const inboxN = P.inbox.filter((x) => x.to === P.home && fs[x.from]).length;
-    if (S.warFor !== g.id) { S.warFor = g.id; S.wtab = 'log'; S.wvb = null; S.wsel = null; S.wtgt = null; }
-    const tab = S.wtab || null;
-    const panel = tab === 'sel' ? warSelPanel(g) : tab === 'orders' ? warOrdersPanel(g) : tab === 'diplo' ? warDiploPanel(g) : tab === 'log' ? warLogPanel(g) : tab === 'rank' ? warRankPanel(g) : '';
-    const title = { sel: '区画', orders: '命令', diplo: '外交', log: '戦況', rank: '勢力' }[tab];
+    const partners = warPartners(g);
+    const unread = P.unread || {};
+    const chips = [`<button data-who="${NAISEI}" aria-pressed="${who === NAISEI}">🏛 内政</button>`,
+      ...partners.slice(0, 8).map((e) => `<button data-who="${esc(e.id)}" aria-pressed="${who === e.id}"><span class="swatch" style="background:${factionColor(e.pref, P.home)}"></span>${esc(PF[e.pref].short)}知事${unread[e.id] ? '<i class="dot"></i>' : ''}</button>`)];
+    const others = partners.slice(8);
+    const pick = others.length ? `<select id="wpick" aria-label="ほかの知事と話す"><option value="">ほかの知事…</option>${others.map((e) => `<option value="${esc(e.id)}" ${who === e.id ? 'selected' : ''}>${esc(govName(e.pref))}${unread[e.id] ? '（連絡あり）' : ''}</option>`).join('')}</select>` : '';
+    const sel = S.wsel && DIST[S.wsel];
+    let info = '';
+    if (sel) {
+      const r = P.d[S.wsel];
+      const own = r.o === P.home;
+      const e = entOf(g, r.o);
+      info = `<div class="winfo"><span class="swatch" style="background:${factionColor(r.o, P.home)}"></span><div class="wi-t"><b>${esc(dShort(S.wsel))}</b><span>${own ? 'あなた' : esc(pfName(r.o))}・兵${r.t}・補充+${sel.prod}/週${sel.cap ? '・県庁' : ''}${sel.sea ? '・海' : ''}</span></div>
+        <button class="btn" id="wins">文に入れる</button>${!own && e && e.status !== '滅亡' ? `<button class="btn" id="wtalk">知事と話す</button>` : ''}</div>`;
+    }
+    const panel = S.wpanel === 'log' ? warLogPanel(g) : S.wpanel === 'rank' ? warRankPanel(g) : '';
+    const tname = who === NAISEI ? `${PF[P.home].full}庁の幹部（内政・軍事）` : govName(g.entities.find((e) => e.id === who).pref);
     app.classList.add('war');
     app.innerHTML = `
       <div class="wbar pad"><button class="back" id="home" aria-label="題へ戻る">${ic('back')}</button>
-        <div class="wtitle"><b>${esc(pfName(P.home))}</b><span>${esc(g.date)}・${g.turn + 1}週目</span></div>
-        <div class="wstat"><span title="区画">🏳 ${me.ds.length}</span><span title="兵">⚔ ${me.troops}</span><span title="順位">#${rank || '-'}</span></div>
-        ${saveBadge()}<button class="tier" id="tier" title="AI の考え方">${ic('spark')}${TIERS[tierOf()]}</button></div>
-      <div class="wmap" id="wmap"><svg id="wsvg" xmlns="http://www.w3.org/2000/svg">${warSvgInner(g)}</svg>
-        <div class="wzoom"><button id="zin" aria-label="拡大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zhome" aria-label="自分の領土へ">⌂</button></div>
-        ${S.busy ? `<div class="wbusy"><span class="dots"><i></i><i></i><i></i></span><span>${esc(WAR_PHASE[S.warPhase] || '準備しています…')}</span><button class="btn" id="stop">${ic('stop')}止める</button></div>` : ''}
-        ${S.toast ? `<div class="toast wtoast">${esc(S.toast)}</div>` : ''}</div>
-      ${tab ? `<div class="wpanel"><div class="wph"><b>${title}</b><span class="sp"></span><button id="wclose" aria-label="閉じる">${ic('minus')}</button></div><div class="wpb" id="wpb">${panel}</div></div>` : ''}
-      <nav class="wtabs pad">${WTABS.map(([k, icn, lb]) => `<button data-wtab="${k}" aria-selected="${tab === k}">${ic(icn)}<span>${lb}${k === 'orders' && arr(P.orders).length ? `(${P.orders.length})` : ''}</span>${k === 'diplo' && inboxN ? '<i class="dot"></i>' : ''}</button>`).join('')}
-        <button class="wend" id="wend" ${S.busy || ended ? 'disabled' : ''}>${ended ? '終幕' : 'ターン終了'}</button></nav>
-      <div id="sheetwrap"></div>`;
+        <div class="wtitle"><b>${esc(pfName(P.home))}</b><span>${esc(g.date)}・🏳${me.ds.length} ⚔${me.troops} #${rank || '-'}</span></div>
+        ${saveBadge()}
+        <button class="wib" id="wlog" aria-label="戦況" aria-pressed="${S.wpanel === 'log'}">${ic('book')}</button>
+        <button class="wib" id="wrank" aria-label="勢力" aria-pressed="${S.wpanel === 'rank'}">${ic('chart')}</button>
+        <button class="tier" id="tier" title="AI の考え方">${ic('spark')}${TIERS[tierOf()]}</button></div>
+      <div class="wbody${S.wbig ? ' big' : ''}">
+        <div class="wmap" id="wmap"><svg id="wsvg" xmlns="http://www.w3.org/2000/svg">${warSvgInner(g)}</svg>
+          <div class="wzoom"><button id="zin" aria-label="拡大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zhome" aria-label="自分の領土へ">⌂</button><button id="zbig" aria-label="${S.wbig ? '地図を小さく' : '地図を大きく'}">${S.wbig ? '▾' : '▴'}</button></div>
+          ${info}</div>
+        <div class="wchat">
+          <div class="wwho">${chips.join('')}${pick}</div>
+          <div class="wto muted">${esc(tname)}と話しています</div>
+          <div class="wmsgs" id="wmsgs">${warMsgs(g, who)}${S.busy ? `<div class="wm sys wbusy2"><span class="dots"><i></i><i></i><i></i></span><span>${esc(WAR_PHASE[S.warPhase] || '準備しています…')}（AI の利用の確認が出たら「許可」を押してください）</span><button class="btn" id="stop">${ic('stop')}止める</button></div>` : ''}${S.toast ? `<div class="toast">${esc(S.toast)}</div>` : ''}</div>
+          <div class="wcomp"><textarea id="wcmd" rows="1" maxlength="600" placeholder="${ended ? 'この物語は終幕した' : who === NAISEI ? '幹部への指示・相談' : `${esc(PF[g.entities.find((e) => e.id === who).pref].short)}知事に伝える`}" ${ended || S.busy ? 'disabled' : ''}></textarea>
+            <button class="send" id="wsend" ${ended || S.busy ? 'disabled' : ''}>${ic('send')}送る</button></div>
+        </div>
+        ${panel ? `<div class="wpanel"><div class="wph"><b>${S.wpanel === 'log' ? '戦況' : '勢力'}</b><span class="sp"></span><button id="wclose" aria-label="閉じる">${ic('minus')}</button></div><div class="wpb">${panel}</div></div>` : ''}
+      </div>`;
     const $ = (id) => document.getElementById(id);
-    const nav = app.querySelector('.wtabs');
-    app.style.setProperty('--wtabh', nav.offsetHeight + 'px');
-    app.style.setProperty('--tabh', nav.offsetHeight + 'px');
     const svg = $('wsvg');
     warApplyView(svg);
     const zoomAt = warBindMap(svg);
@@ -1946,45 +2104,28 @@ ${recentReport(g, 8)}`;
     $('zin').onclick = () => zoomAt(...ctr(), 0.7);
     $('zout').onclick = () => zoomAt(...ctr(), 1.43);
     $('zhome').onclick = () => { S.wvb = null; warApplyView(svg); };
+    $('zbig').onclick = () => { S.wbig = !S.wbig; renderWar(); };
     $('home').onclick = () => { if (S.busy && S.ctl) S.ctl.abort(); app.classList.remove('war'); renderTitle(); };
     $('tier').onclick = () => { const ks = Object.keys(TIERS); g.settings.tier = ks[(ks.indexOf(tierOf()) + 1) % ks.length]; save(); $('tier').innerHTML = ic('spark') + TIERS[tierOf()]; };
+    $('wlog').onclick = () => { S.wpanel = S.wpanel === 'log' ? null : 'log'; renderWar(); };
+    $('wrank').onclick = () => { S.wpanel = S.wpanel === 'rank' ? null : 'rank'; renderWar(); };
+    if ($('wclose')) $('wclose').onclick = () => { S.wpanel = null; renderWar(); };
     if ($('stop')) $('stop').onclick = () => S.ctl && S.ctl.abort();
-    $('wend').onclick = () => { const t = $('wnote'); if (t) P.note = t.value; endWarTurn(); };
-    if ($('wclose')) $('wclose').onclick = () => { S.wtab = null; S.wsel = null; S.wtgt = null; renderWar(); };
-    app.querySelectorAll('[data-wtab]').forEach((b) => b.onclick = () => { S.wtab = tab === b.dataset.wtab ? null : b.dataset.wtab; renderWar(); });
-    if ($('wnote')) $('wnote').oninput = (e) => { P.note = e.target.value.slice(0, 400); };
-    if ($('wnote')) $('wnote').onchange = () => save();
+    const ta = $('wcmd');
+    if (S.wdraft) { ta.value = S.wdraft; S.wdraft = ''; }
+    const fit = () => { ta.style.height = '44px'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };
+    ta.addEventListener('input', fit); fit();
+    ta.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.shiftKey) return; e.preventDefault(); sendWar(ta.value); });
+    $('wsend').onclick = () => sendWar(ta.value);
+    const keep = () => { S.wdraft = ta.value; };
+    app.querySelectorAll('[data-who]').forEach((b) => b.onclick = () => { keep(); S.wwith = b.dataset.who; renderWar(); });
+    if ($('wpick')) $('wpick').onchange = (e) => { if (e.target.value) { keep(); S.wwith = e.target.value; renderWar(); } };
+    if ($('wins')) $('wins').onclick = () => { const s = `${dShort(S.wsel)}（${pfName(P.d[S.wsel].o)}）`; ta.value = (ta.value ? ta.value + ' ' : '') + s; fit(); ta.focus(); };
+    if ($('wtalk')) $('wtalk').onclick = () => { const e = entOf(g, P.d[S.wsel].o); if (e) { keep(); S.wwith = e.id; renderWar(); } };
     if ($('windiv')) $('windiv').onchange = (e) => { P.indiv = +e.target.value; save(); };
-    if ($('wn')) $('wn').oninput = (e) => { S.wn = +e.target.value; $('wnv').textContent = e.target.value; };
-    if ($('wadd')) $('wadd').onclick = () => {
-      const t = S.wtgt; const from = S.wsel;
-      const tr = P.d[t]; const adj = DIST[from].adj.includes(t);
-      const type = tr.o === P.home ? (adj ? 'move' : 'sea') : adj ? 'attack' : 'sea';
-      const n = +$('wn').value;
-      P.orders.push({ type, from, to: t, n });
-      S.wtgt = null; S.wn = null; save(); renderWar();
-    };
-    if ($('wcancel')) $('wcancel').onclick = () => { S.wtgt = null; renderWar(); };
-    app.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { S.wtgt = b.dataset.wt; S.wn = null; renderWar(); });
-    app.querySelectorAll('[data-wdel]').forEach((b) => b.onclick = () => { P.orders.splice(+b.dataset.wdel, 1); save(); renderWar(); });
-    app.querySelectorAll('[data-wp]').forEach((b) => b.onclick = () => { const [f, kind] = b.dataset.wp.split('|'); P.orders.push({ type: 'propose', to: f, kind, text: '' }); save(); S.toast = `${pfName(f)}への${KIND_NAME[kind]}を命令に入れました（ターン終了で届きます）`; renderWar(); });
-    app.querySelectorAll('[data-wb]').forEach((b) => b.onclick = () => { if (!confirm(`${pfName(b.dataset.wb)}との約束を破棄しますか？ ほかの県からの信用も下がります。`)) return; P.orders.push({ type: 'break', with: b.dataset.wb }); save(); renderWar(); });
-    app.querySelectorAll('[data-wr]').forEach((b) => b.onclick = () => {
-      const [id, ok] = b.dataset.wr.split('|');
-      const item = P.inbox.find((x) => x.id === id);
-      if (!item) return;
-      const rep = [];
-      applyRespond(g, item, ok === '1', '', rep);
-      const after = warFactions(g);
-      Object.keys(fs).forEach((f) => { if (!after[f]) { const e = entOf(g, f); if (e) e.status = '滅亡'; } });
-      syncRegions(g);
-      P.pre = [...arr(P.pre), ...rep];
-      S.toast = rep.map((r) => r.text).join('／');
-      save(); renderWar();
-    });
-    app.querySelectorAll('[data-wc]').forEach((b) => b.onclick = () => { S.sheet = 'chat'; S.chatWith = b.dataset.wc; renderSheet(); });
-    if (S.toast && !S.busy) setTimeout(() => { if (S.toast) { S.toast = ''; const t = app.querySelector('.wtoast'); if (t) t.remove(); } }, 4000);
-    renderSheet();
+    const box = $('wmsgs');
+    requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+    if (S.toast && !S.busy) setTimeout(() => { S.toast = ''; }, 100);
   }
 
   // ================= 題 =================
@@ -2058,7 +2199,7 @@ ${recentReport(g, 8)}`;
     app.innerHTML = `<div class="scroll"><div class="setup pad">
       <button class="btn" id="back" style="justify-self:start">← 戻る</button>
       <h2>都道府県バトルロワイヤル</h2>
-      <p class="lead">2026年4月1日、ある朝を境に日本は47の都道府県に割れた。あなたはひとつの都道府県の知事補佐として、同盟・侵攻・裏切りを重ね、日本統一を目指す。日本は約170の区画に分かれ、ほかの46都道府県はそれぞれ別の AI が動かす。審判の AI は全員の命令を公平に審査するだけ。</p>
+      <p class="lead">2026年4月1日、ある朝を境に日本は47の都道府県に割れた。あなたはひとつの都道府県の知事補佐として、同盟・侵攻・裏切りを重ね、日本統一を目指す。日本は約170の区画に分かれ、ほかの46都道府県はそれぞれ別の AI が動かす。すべて文章で進める: 自分の県の幹部に指示し、他県の知事と交渉する。審判の AI は全員の動きを公平に審査するだけ。</p>
       <div class="fld"><label for="f-pref">あなたの都道府県</label><select id="f-pref" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px">
         <option value="" selected disabled>― 都道府県を選ぶ ―</option>
         <option value="random">おまかせ（ランダムに決める）</option>

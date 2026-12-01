@@ -40,7 +40,19 @@ const FAKE = () => {
       if (input.startsWith('【勢力AI】')) {
         await wait(120);
         const me = input.match(/、(.+?)の暫定政府/)[1];
-        return { thought: '様子を見つつ隙を突く', ...plan(input), statement: me === '宮崎県' ? '宮崎は屈せんど' : '' };
+        return { thought: '様子を見つつ隙を突く', ...plan(input), statement: me === '宮崎県' ? '宮崎は屈せんど' : '', message_to_player: me === '宮崎県' ? '延岡に手を出すなら、こっちも黙っとらんど。' : '' };
+      }
+      if (input.startsWith('【内政の報告】')) { await wait(80); return { report: '延岡への攻撃の結果をご報告します。周りでも動きがありました。次は守りを固めるべきかと。' }; }
+      if (input.startsWith('【内政】')) {
+        await wait(150);
+        const said = input.slice(input.lastIndexOf('知事補佐: ') + 6, input.indexOf('\n', input.lastIndexOf('知事補佐: ')));
+        if (said.includes('兵力は')) return { reply: '現在の兵は合計44です。', orders: [], policy: '', advance: false, days: 1 };
+        return { reply: '承知しました。県南から延岡へ兵を出します。', orders: [{ type: 'attack', from: 'oita2', to: 'miyazaki1', n: 6 }, { type: 'attack', from: 'oita0', to: 'hokkaido0', n: 3 }], policy: '漁船を集めて補給線を作る', advance: true, days: 3 };
+      }
+      if (input.startsWith('【知事】')) {
+        await wait(120);
+        const ally = input.slice(input.lastIndexOf('プレイヤー: ')).includes('同盟');
+        return { reply: ally ? 'よかたい、組もうや。ただし裏切ったら許さんばい。' : '何の用ね。', relation_delta: ally ? 8 : 0, agreement: ally ? 'alliance' : 'none', stance: ally ? '友好' : '警戒', memo: ally ? '大分と同盟を結んだ' : '' };
       }
       if (input.startsWith('【審判】')) {
         await wait(150);
@@ -87,41 +99,42 @@ const FAKE = () => {
     await pg.touchscreen.tap(p[0], p[1]);
     await pg.waitForTimeout(200);
   };
-  await pg.tap('#wclose'); await pg.waitForTimeout(150);
   await tapD('oita2');
-  const selTitle = await pg.textContent('.wpb b');
-  await pg.tap('[data-wt="miyazaki1"]'); await pg.waitForTimeout(150);
-  await shot('3_order');
-  await pg.tap('#wadd'); await pg.waitForTimeout(150);
-  // 外交: 福岡に同盟を申し込む
-  await pg.tap('[data-wtab="diplo"]'); await pg.waitForTimeout(150);
-  await pg.evaluate(() => { const d = [...document.querySelectorAll('.frow')].find((x) => x.textContent.includes('福岡県')); d.open = true; });
-  await pg.tap('[data-wp="fukuoka|alliance"]'); await pg.waitForTimeout(150);
-  await shot('4_diplo');
-  await pg.tap('[data-wtab="orders"]'); await pg.waitForTimeout(150);
-  await pg.fill('#wnote', '港の漁船を集めて補給線を作る');
-  const ordersShown = await pg.$$eval('.orow', (x) => x.map((e) => e.textContent));
-  await shot('5_orders');
-  await pg.tap('#wend');
+  const selTitle = await pg.textContent('.winfo b');
+  await pg.tap('#wins'); await pg.waitForTimeout(100);
+  const inserted = await pg.inputValue('#wcmd');
+  await shot('3_select');
+  // 質問だけ（時間は進まない）
+  await pg.fill('#wcmd', 'いまの兵力は？'); await pg.tap('#wsend');
+  await pg.waitForFunction(() => !document.querySelector('.wbusy2'), null, { timeout: 15000 }); await pg.waitForTimeout(200);
+  const dateAfterQ = await pg.textContent('.wtitle span');
+  // 指示（世界が動く）
+  await pg.fill('#wcmd', '延岡に攻め込め。漁船を集めて補給線を作れ'); await pg.tap('#wsend');
   await pg.waitForTimeout(250);
-  await shot('6_busy');
-  await pg.waitForFunction(() => !document.querySelector('.wbusy'), null, { timeout: 15000 }); await pg.waitForTimeout(300);
-  await shot('7_report');
-  const report = await pg.$$eval('.wrep .evlist div', (x) => x.map((e) => e.textContent));
-  const calls = await pg.evaluate(() => window.__calls.map((c) => c.input.slice(0, 12)));
-  const st = await pg.evaluate(() => { const o = JSON.parse(localStorage.getItem('__fakedb')); const w = Object.values(o).find((v) => v.kind === 'world'); const P = w.pref; return { v: P.v, turn: w.turn, date: w.date, n: Object.keys(P.d).length, mine: Object.values(P.d).filter((d) => d.o === 'oita').length, miyazaki1: P.d.miyazaki1.o, alliances: P.alliances.map((a) => a.name), orders: P.orders.length, lastMoves: P.lastMoves.length }; });
-  await pg.tap('#wclose'); await pg.waitForTimeout(150);
-  await pg.tap('#zout'); await pg.tap('#zout'); await pg.waitForTimeout(150);
-  await shot('8_mapfar');
+  await shot('4_busy');
+  await pg.waitForFunction(() => !document.querySelector('.wbusy2'), null, { timeout: 15000 }); await pg.waitForTimeout(300);
+  await shot('5_report');
+  const msgs = await pg.$$eval('.wm', (x) => x.map((e) => e.textContent.slice(0, 80)));
+  const calls = await pg.evaluate(() => window.__calls.map((c) => c.input.slice(0, 8)));
+  const chipsUnread = await pg.$$eval('.wwho .dot', (x) => x.length);
+  // 熊本県知事と同盟の交渉
+  await tapD('kumamoto1');
+  await pg.tap('#wtalk'); await pg.waitForTimeout(150);
+  await pg.fill('#wcmd', '同盟を結ばないか。宮崎に共に備えたい'); await pg.tap('#wsend');
+  await pg.waitForFunction(() => !document.querySelector('.wbusy2'), null, { timeout: 15000 }); await pg.waitForTimeout(300);
+  await shot('6_governor');
+  const gov = await pg.$$eval('.wm', (x) => x.map((e) => e.textContent.slice(0, 60)));
+  // 宮崎県知事からの連絡
+  await pg.evaluate(() => { const b = [...document.querySelectorAll('[data-who]')].find((x) => x.textContent.includes('宮崎')); b && b.click(); });
+  await pg.waitForTimeout(150);
+  const miyazakiMsg = await pg.$$eval('.wm.them', (x) => x.map((e) => e.textContent));
+  await pg.tap('#wlog'); await pg.waitForTimeout(150);
+  await shot('7_log');
+  await pg.tap('#wclose'); await pg.tap('#zbig'); await pg.tap('#zout'); await pg.waitForTimeout(150);
+  await shot('8_mapbig');
+  const st = await pg.evaluate(() => { const o = JSON.parse(localStorage.getItem('__fakedb')); const w = Object.values(o).find((v) => v.kind === 'world'); const P = w.pref; return { v: P.v, turn: w.turn, date: w.date, mine: Object.values(P.d).filter((d) => d.o === 'oita').length, miyazaki1: P.d.miyazaki1.o, alliances: P.alliances.map((a) => a.name + ':' + a.members.join(',')), chats: Object.keys(o).filter((k) => k.includes('/chats/')).map((k) => k.split('/').pop()) }; });
   const overflow = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  // 会話（代表と話す）
-  await pg.tap('[data-wtab="diplo"]'); await pg.waitForTimeout(150);
-  await pg.evaluate(() => { const d = [...document.querySelectorAll('.frow')].find((x) => x.textContent.includes('熊本県')); d.open = true; });
-  await pg.tap('[data-wc="pf_kumamoto"]'); await pg.waitForTimeout(200);
-  await pg.fill('#cmsg', '手を組まないか'); await pg.tap('#csend'); await pg.waitForTimeout(600);
-  const chat = await pg.$$eval('.msg', (x) => x.map((e) => e.textContent));
-  await shot('9_chat');
-  console.log({ selTitle, ordersShown, report, calls, st, overflow, chat, errs });
+  console.log({ selTitle, inserted, dateAfterQ, msgs, calls, chipsUnread, gov, miyazakiMsg, st, overflow, errs });
 
   // PC: ホイールで拡大、ドラッグで移動
   const ctx2 = await b.newContext({ viewport: { width: 1280, height: 800 } });
@@ -130,7 +143,6 @@ const FAKE = () => {
   const errs2 = []; p2.on('pageerror', (e) => errs2.push(e.message));
   await p2.goto('file://' + path.join(OUT, 'test.html')); await p2.waitForTimeout(500);
   await p2.click('[data-mode="pref"]'); await p2.selectOption('#f-pref', 'tokyo'); await p2.click('#go'); await p2.waitForTimeout(400);
-  await p2.click('#wclose');
   const vb0 = await p2.getAttribute('#wsvg', 'viewBox');
   await p2.mouse.move(640, 400); await p2.mouse.wheel(0, -400); await p2.waitForTimeout(100);
   const vb1 = await p2.getAttribute('#wsvg', 'viewBox');
@@ -138,7 +150,7 @@ const FAKE = () => {
   const vb2 = await p2.getAttribute('#wsvg', 'viewBox');
   const near = await p2.evaluate(() => document.getElementById('wsvg').classList.contains('znear'));
   await p2.screenshot({ path: path.join(OUT, 'pref_10_pc.png') });
-  await p2.click('[data-wtab="rank"]'); await p2.waitForTimeout(150);
+  await p2.click('#wrank'); await p2.waitForTimeout(150);
   await p2.screenshot({ path: path.join(OUT, 'pref_11_pc_rank.png') });
   console.log({ vb0, vb1, vb2, near, errs2 });
   await b.close();
