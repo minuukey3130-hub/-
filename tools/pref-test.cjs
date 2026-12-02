@@ -46,7 +46,7 @@ const FAKE = () => {
       if (input.startsWith('【内政】')) {
         await wait(150);
         const said = input.slice(input.lastIndexOf('知事補佐: ') + 6, input.indexOf('\n', input.lastIndexOf('知事補佐: ')));
-        if (said.includes('使い')) return { reply: '秘書官「すぐに使いを出しますね」', orders: [], policy: '', envoys: [{ pref: '福岡県', message: '組もうや、と補佐が申しております' }], advance: false, days: 1 };
+        if (said.includes('使い')) return { reply: '秘書官「すぐに使いを出しますね」', orders: [], policy: '', envoys: [{ pref: '福岡県', message: '組もうや、と補佐が申しております' }, { pref: '佐賀県', message: '組もうや' }, { pref: '長崎県', message: '組もうや' }], advance: false, days: 1 };
         if (said.includes('兵力は')) return { reply: '現在の兵は合計44です。', orders: [], policy: '', advance: false, days: 1 };
         return { reply: '承知しました。県南から延岡へ兵を出します。', orders: [{ type: 'attack', from: 'oita2', to: 'miyazaki1', n: 6 }, { type: 'attack', from: 'oita0', to: 'hokkaido0', n: 3 }], policy: '漁船を集めて補給線を作る', advance: true, days: 3 };
       }
@@ -122,7 +122,7 @@ const FAKE = () => {
   await pg.tap('[data-who="naisei"]'); await pg.waitForTimeout(100);
   await pg.fill('#wcmd', '福岡に使いを出して、組もうと伝えてくれ'); await pg.tap('#wsend');
   await pg.waitForFunction(() => !document.querySelector('.wbusy2'), null, { timeout: 15000 }); await pg.waitForTimeout(200);
-  const envoy = await pg.$$eval('.wm.sys', (x) => x.at(-1).textContent);
+  const envoy = await pg.$$eval('.wm.sys', (x) => x.slice(-3).map((e) => e.textContent.slice(0, 40)));
   await shot('5b_envoy');
   // 熊本県知事と同盟の交渉（「組もう」だけで通じるか）
   await tapD('kumamoto1');

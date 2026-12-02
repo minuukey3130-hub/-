@@ -491,7 +491,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 (() => {
   // ================= 基本 =================
   const SAVE_KEY = 'banshoroku.saves.v2';
-  const APP_VERSION = '第25版（12月2日）';
+  const APP_VERSION = '第26版（12月2日）';
   const ENT_STATUS = ['生存', '負傷', '重傷', '戦闘不能', '拘束', '逃走', '行方不明', '死亡'];
   const S = { sample: null, aiChecked: false, G: null, busy: false, ctl: null, sheet: null, full: false, variants: null, chatWith: null, chatBusy: false, toast: '', showSugg: false, itemSel: null, histOpen: false };
   const app = document.getElementById('app');
@@ -1019,7 +1019,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
       suggestions: [`隣県に使者を送り、不可侵の約束を取りつける`, `県内の物資と人員を把握し、守りを固める`, `${H.spec.split('・')[0]}を武器に、近くの県へ取引を持ちかける`],
       status: 'playing',
       pref: { home, scen, regions, alliances, seaUsedTurn: -1 },
-      intro: `2026年4月1日、朝。\n目を覚ますと、日本は47に割れていた。国の機能は止まり、テレビは各都道府県の「暫定政府樹立」を次々と伝えている。\n\nあなたは${H.full}の知事補佐。知事から県の舵取りを託された。${H.full}の強みは${H.spec.split('・').slice(0, 2).join('と')}。\n${scenText}\n\n【遊び方】すべて文章で進める。話せる相手は、自分の県の幹部（内政・軍事）と、他県の知事。\n・幹部に「延岡に攻め込め」「守りを固めろ」「漁船を集めて補給線を作れ」のように指示すると、実行され、その日数だけ時間が進んで世界が動く。質問や相談だけなら時間は進まない。\n・他県の知事とは、同盟・不可侵・降伏の勧告などを文章で直接交渉できる。会話では時間は進まない。\n・ほかの46都道府県は、それぞれ別の AI が自分の県のために動く。審判の AI は全員の動きを同じ基準で審査するだけで、勝ち負けの計算はゲームが行う。\n・地図は指でずらしたり、2本指（PC はホイール）で拡大・縮小できる。区画を押すと、その区画の名前を文に入れたり、その県の知事と話したりできる。`,
+      intro: `2026年4月1日、朝。\n目を覚ますと、日本は47に割れていた。国の機能は止まり、テレビは各都道府県の「暫定政府樹立」を次々と伝えている。\n\nあなたは${H.full}の知事補佐。知事から県の舵取りを託された。${H.full}の強みは${H.spec.split('・').slice(0, 2).join('と')}。\n${scenText}\n\n【遊び方】すべて文章で進める。話せる相手は、自分の県の県庁（内政・軍事）と、他県の知事。\n・県庁に「延岡に攻め込め」「守りを固めろ」「漁船を集めて補給線を作れ」のように指示すると、実行され、その日数だけ時間が進んで世界が動く。質問や相談だけなら時間は進まない。\n・他県の知事とは、同盟・不可侵・降伏の勧告などを文章で直接交渉できる。会話では時間は進まない。\n・ほかの46都道府県は、それぞれ別の AI が自分の県のために動く。審判の AI は全員の動きを同じ基準で審査するだけで、勝ち負けの計算はゲームが行う。\n・地図は指でずらしたり、2本指（PC はホイール）で拡大・縮小できる。区画を押すと、その区画の名前を文に入れたり、その県の知事と話したりできる。`,
     };
     ensureWar(g);
     g.player = { name: `${H.full}の知事補佐`, abilities: `${H.full}の行政・外交・部隊の指揮。強み: ${H.spec}`, power: `${H.full}の国力（人口${H.pop}万人）に見合う`, limits: '一県の力しかない。補給が尽きると戦えない。' };
@@ -1177,26 +1177,6 @@ ${lines.join('\n')}
     return `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
   }
   // 古い記録（県単位）や新しい世界を、区画つきの状態にする
-  // 県庁の幹部たち（名前と性格。世界ごとに決まる）
-  const STAFF_SUR = ['佐藤', '高橋', '田中', '渡辺', '中村', '小林', '山口', '松本', '井上', '木村', '清水', '森', '池田', '橋本', '石川', '前田', '藤田', '岡田', '長谷川', '村上'];
-  const STAFF_GIVEN = [['美咲', '女'], ['健太', '男'], ['陽子', '女'], ['大輔', '男'], ['千尋', '女'], ['誠', '男'], ['結衣', '女'], ['翔', '男'], ['恵', '女'], ['剛', '男']];
-  function staffOf(g) {
-    const P = g.pref;
-    if (arr(P.staff).length === 3) return P.staff;
-    const h = hashStr(g.id + 'staff');
-    const pick = (k, list) => list[(h >>> (k * 5)) % list.length];
-    P.staff = [
-      { role: '秘書官', trait: '知事補佐をいちばん近くで支える。面倒見がよく、気配りができて、ときどき冗談も言う。県民の暮らしをいつも気にかけている', name: pick(0, STAFF_SUR) + pick(1, STAFF_GIVEN)[0] },
-      { role: '防衛担当', trait: '元自衛官で熱血。部下と県を守ることに燃えていて、勝てば素直に喜び、負ければ本気で悔しがる', name: pick(2, STAFF_SUR) + pick(3, STAFF_GIVEN)[0] },
-      { role: '財務・物資担当', trait: '心配性でまじめ。物資や県民の生活に無理がかかると、遠慮しつつもはっきり止める。ほめられると照れる', name: pick(4, STAFF_SUR) + pick(5, STAFF_GIVEN)[0] },
-    ];
-    return P.staff;
-  }
-  function staffText(g) {
-    const H = PF[g.pref.home];
-    return `【幹部たち】${staffOf(g).map((x) => `${x.role}の${x.name}（${x.trait}）`).join('／')}
-【話し方】${H.speech}で、人間味のある話し方。知事補佐を信頼し、慕っている。うれしいときは喜び、危ないときは本気で心配し、ねぎらいや冗談も交える。冷たい事務的な口調・箇条書きの報告書のような文にしない。`;
-  }
   function ensureWar(g) {
     const P = g.pref;
     if (P.v >= 3 && P.d) {
@@ -1547,9 +1527,9 @@ ${report.map((r) => '- ' + r.text).join('\n') || '大きな戦いはなかった
   }
 
   // ---------- 文章で進める（自分の県の内政・他県の知事）----------
-  // 内政の幹部への指示で世界が動く（実行の日数だけ時間が進む）。他県の知事との会話は時間を進めず、合意はその場で反映する。
+  // 県庁への指示で世界が動く（実行の日数だけ時間が進む）。他県の知事との会話は時間を進めず、合意はその場で反映する。
   const NAISEI = 'naisei';
-  const WAR_PHASE = { naisei: '幹部が指示を整理しています…', think: '各県が動いています…', judge: '審判 AI が全員の動きを審査しています…', report: '幹部が結果をまとめています…', talk: '返事を待っています…' };
+  const WAR_PHASE = { naisei: '県庁が指示を整理しています…', think: '各県が動いています…', judge: '審判 AI が全員の動きを審査しています…', report: '結果をまとめています…', talk: '返事を待っています…' };
   const govName = (f) => `${PF[f].full}知事`;
   function pushMsg(g, id, m) { g.chats[id] = [...arr(g.chats[id]), { date: g.date, ...m }].slice(-80); }
   function naiseiPrompt(g, text) {
@@ -1559,10 +1539,10 @@ ${report.map((r) => '- ' + r.text).join('\n') || '大きな戦いはなかった
     const H = PF[home];
     const mine = fs[home] ? fs[home].ds : [];
     const nbs = fs[home] ? neighborsOf(g, home, fs) : [];
-    const hist = arr(g.chats[NAISEI]).slice(-10).map((m) => `${m.role === 'me' ? '知事補佐' : m.role === 'sys' ? '（報告）' : '幹部'}: ${str(m.text).slice(0, 200)}`).join('\n');
+    const hist = arr(g.chats[NAISEI]).slice(-10).map((m) => `${m.role === 'me' ? '知事補佐' : m.role === 'sys' ? '（報告）' : '県庁'}: ${str(m.text).slice(0, 200)}`).join('\n');
     const talks = g.entities.filter((e) => arr(g.chats[e.id]).length).slice(0, 8).map((e) => `- ${govName(e.pref)}（好感${e.relation}・${e.stance || '様子見'}${arr(e.deals).length ? '・約束: ' + e.deals.map((d) => d.text).join('／') : ''}${e.offer ? '・相手の提案: ' + e.offer : ''}）: ${arr(g.chats[e.id]).slice(-2).map((m) => `${m.role === 'me' ? 'こちら' : '相手'}「${str(m.text).slice(0, 60)}」`).join(' ')}`).join('\n');
-    return `【内政】あなたは${H.full}の暫定政府で、内政と軍事を取りまとめる幹部たち（県庁の参謀）。知事補佐（プレイヤー）の文章での指示を受け、実行できる形に直して実行に移す。
-${staffText(g)}
+    return `【内政】あなたは${H.full}の暫定政府の内政・軍事を動かす県庁（特定の人物ではない）。知事補佐（プレイヤー）の文章での指示を受け、実行できる形に直して実行に移す。
+【話し方】登場人物の台詞にせず、何をしたか・いまどういう状況かを、分かりやすい「です・ます」の説明文で簡潔に伝える。
 【日付】${g.date}
 【わが県の領土】${mine.length}区画・兵${fs[home] ? fs[home].troops : 0}（区画 id（名前）兵／補充／隣の区画）
 ${mine.map((id) => distLine(g, id, home)).join('\n')}
@@ -1578,23 +1558,22 @@ ${hist || '（はじめて）'}
 知事補佐: ${text}
 
 決まり:
-- 知事補佐は兵の数などの細かい数字を気にしない。返事では兵の数・補充などの数字を出さず、「手薄」「優勢」「互角」「かなり厳しい」のような言葉で伝える。兵の配分はあなたたちが判断する。
+- 知事補佐は兵の数などの細かい数字を気にしない。説明では兵の数・補充などの数字を出さず、「手薄」「優勢」「互角」「かなり厳しい」のような言葉で伝える。兵の配分はあなたが判断する。
 - 知事補佐の指示の意図をそのまま受け取る（弱めない・すり替えない）。実行できない部分（隣り合っていない、兵が足りない、同盟・不可侵の相手を攻めるなど）は、理由と代案を率直に伝える。
-- 軍の動きは orders にする: attack（隣の他勢力の区画を攻める）／move（隣の自分の区画へ兵を移す）／sea（海に面した区画から、近くの海沿いの区画へ船で上陸。1 回の指示で 1 つまで）。from と to は区画 id、n は兵の数（その区画の兵を超えない。指示の強さ（全力で・少しだけ 等）に合わせ、守りを残した妥当な数をあなたたちが決める）。
+- 軍の動きは orders にする: attack（隣の他勢力の区画を攻める）／move（隣の自分の区画へ兵を移す）／sea（海に面した区画から、近くの海沿いの区画へ船で上陸。1 回の指示で 1 つまで）。from と to は区画 id、n は兵の数（その区画の兵を超えない。指示の強さ（全力で・少しだけ 等）に合わせ、守りを残した妥当な数をあなたが決める）。
 - 戦いの結果はゲームが計算する（攻め側の兵 > 守り × 1.25 で占領。県庁は守り ×1.2、橋・トンネル越しや上陸は攻め側が不利）。勝ち目の薄い攻撃を命じられたら、実行はするが危険を一言伝える。
 - 軍事以外の施策（徴兵・物資の調達・宣伝・密偵・防衛工事・産業など）は policy に一文でまとめる（実現できるかは審判が判定する）。
 - 【言葉は普通の人が受け取る意味で汲み取る】指示があいまいでも、文脈から当たり前に分かることは汲み取ってそのまま動く。いちいち細かく確認を求めない（例:「延岡を取れ」= 勝てるだけの兵で攻める、「守りを固めろ」= 前線の区画へ兵を寄せる、「熊本と組んだから一緒に宮崎を攻めるぞ」= 宮崎へ攻める）。本当に決められないときだけ、案を出して聞く。
-- 他県との外交は、知事補佐が相手の知事と直接話すのが基本。ただし補佐が「熊本に同盟を持ちかけてくれ」「福岡に使いを出して」のように頼んだら、envoys に使者を立てる（pref = 相手の県、message = 補佐の意図どおりに相手へ伝える言葉）。使者の返事はすぐに届く。頼まれていない外交を勝手にしない。
+- 他県との外交は、知事補佐が相手の知事と直接話すのが基本。ただし補佐が「熊本に同盟を持ちかけてくれ」「福岡に使いを出して」のように頼んだら、envoys に使者を立てる（pref = 相手の県、message = 補佐の意図どおりに相手へ伝える言葉）。「北関東三県」「九州の各県」「隣の県みんな」のようにまとめて頼まれたら、当てはまる県すべて（滅亡した県を除く）に 1 件ずつ立てる。1 県も抜かさない。使者の返事はすぐに届く。頼まれていない外交を勝手にしない。
 - 質問・相談・確認だけで何も実行しないなら advance を false。命令や施策を実行する、または「様子を見る」「時間を進める」なら true。
 - days は実行にかかる日数（1〜7。小競り合いや移動は 1〜3、大きな作戦や様子見は 3〜7）。
 次の JSON だけを返す:
-{"reply": "幹部たちの返事（1〜3人が話す。話す人ごとに改行し、「秘書官の〇〇「……」」の形で。全体で2〜5文）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "policy": "", "envoys": [{"pref": "県名", "message": "相手に伝える言葉"}], "advance": true, "days": 3}
+{"reply": "何をどう実行するか・いまの状況の説明（2〜4文。台詞ではなく説明文）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "policy": "", "envoys": [{"pref": "県名", "message": "相手に伝える言葉"}], "advance": true, "days": 3}
 使者だけを送って軍も施策も動かさないなら advance は false。`;
   }
   function reportPrompt(g, text, res) {
     const H = PF[g.pref.home];
-    return `【内政の報告】あなたは${H.full}の暫定政府の幹部たち。知事補佐の指示「${text}」を実行した結果と、その間（${res.days}日間）の各地の動きを報告する。
-${staffText(g)}
+    return `【内政の報告】あなたは${H.full}の県庁。知事補佐の指示「${text}」を実行した結果と、その間（${res.days}日間）の各地の動きを、状況の説明として伝える。登場人物の台詞にせず、分かりやすい「です・ます」の説明文で。
 【日付】${g.date}
 【結果】（ゲームが計算したもの。ここにない出来事を作らない。勝敗・数字を変えない）
 ${res.report.slice(0, 24).map((r) => '- ' + r.text).join('\n') || '大きな動きはなかった'}
@@ -1603,7 +1582,7 @@ ${res.verdict ? `【施策の判定】${{ success: '成功', partial: '一部成
 【声明】${res.statements.map((s) => `${pfName(s.f)}「${s.text}」`).join('／') || 'なし'}
 【審判の総評】${res.gmNotes || 'なし'}
 次の JSON だけを返す:
-{"report": "幹部たちからの報告（1〜3人が話す。話す人ごとに改行し、「防衛担当の〇〇「……」」の形で。わが県に関わることを先に、周りの大きな動き、県民の様子（不安・喜び・街の空気）を一つ、最後に次に考えるべきことを一言。全体で4〜8文。兵の数などの数字は書かず、気持ちのこもった言葉で）"}`;
+{"report": "状況の説明（3〜6文。わが県に関わる結果を先に、次に周りの大きな動き、最後にいまの状況で気をつけること・次の選択肢を一言。兵の数などの数字は書かず言葉で）"}`;
   }
   function governorPrompt(g, e, text, via = '') {
     const P = g.pref;
@@ -1844,7 +1823,7 @@ ${via ? `（${pfName(P.home)}の使者が、知事補佐の言葉として伝え
         const r = await smp.json(naiseiPrompt(base, text), opt(tierOf()));
         if (!r || typeof r !== 'object' || !str(r.reply).trim()) throw { code: 'invalid_json' };
         pushMsg(w, NAISEI, { role: 'them', text: str(r.reply).slice(0, 600) });
-        const envoys = arr(r.envoys).map((v) => ({ e: entOf(w, pfId(v && v.pref)), msg: str(v && v.message).trim().slice(0, 400) })).filter((v) => v.e && v.e.status !== '滅亡' && v.msg).slice(0, 2);
+        const envoys = arr(r.envoys).map((v) => ({ e: entOf(w, pfId(v && v.pref)), msg: str(v && v.message).trim().slice(0, 400) })).filter((v) => v.e && v.e.status !== '滅亡' && v.msg).slice(0, 6);
         if (envoys.length) {
           S.warPhase = 'talk'; renderWar();
           const outs = await Promise.all(envoys.map((v) => talkGovernor(w, clone(w), v.e.id, v.msg, opt, 'envoy', changed)));
@@ -2087,8 +2066,7 @@ ${recentReport(g, 8)}`;
   function warMsgs(g, who) {
     const P = g.pref;
     let list = arr(g.chats[who]);
-    const st = staffOf(g);
-    const greet = `${st[0].role}の${st[0].name}「補佐、お待ちしていました。県庁のみんなも、補佐が来てくれて少しほっとしています。ここにいる${st[1].role}の${st[1].name}さん、${st[2].role}の${st[2].name}さんと一緒に、全力で支えますね。まずは何から手をつけましょうか？ 気になることは何でも聞いてください」`;
+        const greet = 'ここでは県庁に指示を出せます。軍の動き・守り・物資・外交の使者など、やりたいことを文章で書いてください。質問だけなら時間は進みません。';
     const intro = who === NAISEI ? `<div class="wm sys"><b>はじめに</b><div>${esc(g.intro)}</div></div><div class="wm them"><span class="who">${esc(PF[P.home].full)}庁</span>${esc(greet)}</div>` : '';
     const e = who !== NAISEI ? g.entities.find((x) => x.id === who) : null;
     const hello = e && !list.length ? `<p class="muted" style="margin:0">${esc(govName(e.pref))}と、会談・電話・書簡でやり取りできます。同盟・不可侵・降伏の勧告なども、文章でそのまま持ちかけてください。合意すると地図に反映されます。会話では時間は進みません。</p>` : '';
@@ -2132,7 +2110,7 @@ ${recentReport(g, 8)}`;
         <button class="btn" id="wins">文に入れる</button>${!own && e && e.status !== '滅亡' ? `<button class="btn" id="wtalk">知事と話す</button>` : ''}</div>`;
     }
     const panel = S.wpanel === 'log' ? warLogPanel(g) : S.wpanel === 'rank' ? warRankPanel(g) : '';
-    const tname = who === NAISEI ? `${PF[P.home].full}庁の幹部たち（${staffOf(g).map((x) => x.name).join('・')}）` : govName(g.entities.find((e) => e.id === who).pref);
+    const tname = who === NAISEI ? `${PF[P.home].full}庁（内政・軍事）` : govName(g.entities.find((e) => e.id === who).pref);
     app.classList.add('war');
     app.innerHTML = `
       <div class="wbar pad"><button class="back" id="home" aria-label="題へ戻る">${ic('back')}</button>
@@ -2149,7 +2127,7 @@ ${recentReport(g, 8)}`;
           <div class="wwho">${chips.join('')}${pick}</div>
           <div class="wto muted">${esc(tname)}と話しています</div>
           <div class="wmsgs" id="wmsgs">${warMsgs(g, who)}${S.busy ? `<div class="wm sys wbusy2"><span class="dots"><i></i><i></i><i></i></span><span>${esc(WAR_PHASE[S.warPhase] || '準備しています…')}（AI の利用の確認が出たら「許可」を押してください）</span><button class="btn" id="stop">${ic('stop')}止める</button></div>` : ''}${S.toast ? `<div class="toast">${esc(S.toast)}</div>` : ''}</div>
-          <div class="wcomp"><textarea id="wcmd" rows="1" maxlength="600" placeholder="${ended ? 'この物語は終幕した' : who === NAISEI ? '幹部への指示・相談' : `${esc(PF[g.entities.find((e) => e.id === who).pref].short)}知事に伝える`}" ${ended || S.busy ? 'disabled' : ''}></textarea>
+          <div class="wcomp"><textarea id="wcmd" rows="1" maxlength="600" placeholder="${ended ? 'この物語は終幕した' : who === NAISEI ? '県庁への指示・相談' : `${esc(PF[g.entities.find((e) => e.id === who).pref].short)}知事に伝える`}" ${ended || S.busy ? 'disabled' : ''}></textarea>
             <button class="send" id="wsend" ${ended || S.busy ? 'disabled' : ''}>${ic('send')}送る</button></div>
         </div>
         ${panel ? `<div class="wpanel"><div class="wph"><b>${S.wpanel === 'log' ? '戦況' : '勢力'}</b><span class="sp"></span><button id="wclose" aria-label="閉じる">${ic('minus')}</button></div><div class="wpb">${panel}</div></div>` : ''}
@@ -2257,7 +2235,7 @@ ${recentReport(g, 8)}`;
     app.innerHTML = `<div class="scroll"><div class="setup pad">
       <button class="btn" id="back" style="justify-self:start">← 戻る</button>
       <h2>都道府県バトルロワイヤル</h2>
-      <p class="lead">2026年4月1日、ある朝を境に日本は47の都道府県に割れた。あなたはひとつの都道府県の知事補佐として、同盟・侵攻・裏切りを重ね、日本統一を目指す。日本は約170の区画に分かれ、ほかの46都道府県はそれぞれ別の AI が動かす。すべて文章で進める: 自分の県の幹部に指示し、他県の知事と交渉する。審判の AI は全員の動きを公平に審査するだけ。</p>
+      <p class="lead">2026年4月1日、ある朝を境に日本は47の都道府県に割れた。あなたはひとつの都道府県の知事補佐として、同盟・侵攻・裏切りを重ね、日本統一を目指す。日本は約170の区画に分かれ、ほかの46都道府県はそれぞれ別の AI が動かす。すべて文章で進める: 自分の県の県庁に指示し、他県の知事と交渉する。審判の AI は全員の動きを公平に審査するだけ。</p>
       <div class="fld"><label for="f-pref">あなたの都道府県</label><select id="f-pref" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px">
         <option value="" selected disabled>― 都道府県を選ぶ ―</option>
         <option value="random">おまかせ（ランダムに決める）</option>
