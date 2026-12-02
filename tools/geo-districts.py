@@ -37,6 +37,8 @@ for full, seeds in SEEDS.items():
         if pg.area < (1.5 if oki else 4): continue
         comps.append(pg)
     pts = [Point(P(lon, lat, oki)) for _, lon, lat, _ in seeds]
+    for (nm, *_), p in zip(seeds, pts):
+        if not any(c.buffer(2).contains(p) for c in comps): print('OUTSIDE', full, nm, round(min(c.distance(p) for c in comps), 1))
     parts = [[] for _ in seeds]
     # 区画の中心を含む（いちばん近い）島を決める
     home = []
