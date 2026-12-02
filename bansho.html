@@ -483,6 +483,13 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 .winfo .btn { padding: 6px 10px; font-size: 13px; }
 .wbody .wpanel { position: absolute; left: 8px; right: 8px; top: 8px; bottom: auto; max-height: calc(100% - 16px); border-radius: 18px; z-index: 15; }
 @media (min-width: 860px) { .wbody .wpanel { left: 12px; right: auto; width: 400px; top: 12px; } }
+.wdig { border-top: 1px solid var(--line); padding-top: 6px; font-size: 13.5px; }
+.wdig summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.wdr { padding: 6px 0; border-bottom: 1px dashed var(--line); display: grid; gap: 1px; }
+.wdr:last-child { border-bottom: 0; }
+.wdr b { display: flex; align-items: center; gap: 6px; }
+.wdr small { font-size: 11px; color: var(--muted); font-weight: 400; }
+.wdr .swatch { width: 10px; height: 10px; }
 </style>
 
 <div class="app" id="app"></div>
@@ -491,7 +498,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 (() => {
   // ================= 基本 =================
   const SAVE_KEY = 'banshoroku.saves.v2';
-  const APP_VERSION = '第27版（12月2日）';
+  const APP_VERSION = '第28版（12月2日）';
   const ENT_STATUS = ['生存', '負傷', '重傷', '戦闘不能', '拘束', '逃走', '行方不明', '死亡'];
   const S = { sample: null, aiChecked: false, G: null, busy: false, ctl: null, sheet: null, full: false, variants: null, chatWith: null, chatBusy: false, toast: '', showSugg: false, itemSel: null, histOpen: false };
   const app = document.getElementById('app');
@@ -1463,7 +1470,7 @@ ${ORDER_RULES}
 - プレイヤー（${pfName(P.home)}）との外交は diplomacy ではなく、会話で行う。プレイヤーに直接伝えたいこと（同盟の打診・脅し・抗議・降伏の勧告など）が本当にあるときだけ message_to_player に書く（人物の口調で 120 字以内。なければ空文字）。プレイヤーとの会話で約束したことは守る（破るなら、それが性格に合うときだけ）。
 - statement は全国に聞こえる声明（人物の口調で 40 字以内。言うことがなければ空文字）。
 次の JSON だけを返す:
-{"thought": "狙い（40字以内。ほかの勢力には見えない）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "diplomacy": [{"type": "propose", "to": "県名", "kind": "alliance", "text": "一言"}, {"type": "respond", "id": "申し入れのid", "accept": true, "text": "一言"}], "statement": "", "message_to_player": ""}
+{"thought": "狙い（40字以内。ほかの勢力には見えない）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "diplomacy": [{"type": "propose", "to": "県名", "kind": "alliance", "text": "一言"}, {"type": "respond", "id": "申し入れのid", "accept": true, "text": "一言"}], "statement": "", "message_to_player": "", "domestic": "この数日の自県の内政（徴兵・物資・産業・民心・治安・防衛工事など。外から見て分かる形で35字以内）", "reaction": "${pfName(P.home)}（プレイヤー）の最近の動きをどう受け止めているか（25字以内。特になければ空文字）"}
 命令がなければ orders は空の配列。`;
   }
   function batchPrompt(g, list, fs) {
@@ -1487,8 +1494,8 @@ ${blocks}
 ${ORDER_RULES}
 - それぞれの性格と事情で、本気で生き残りと拡大を狙う。勝ち目の薄い攻撃はしない。守りを空にしない。様子見の県は orders を空にしてよい。
 - 届いた申し入れには必ず respond で返事をする。プレイヤー（${pfName(P.home)}）への申し入れはしない（プレイヤーとは会話で外交する）。
-次の JSON だけを返す（動きのある県だけ書けばよい）:
-{"factions": [{"pref": "県名", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "diplomacy": [], "statement": "声明（口調どおり40字以内、無ければ空）"}]}`;
+次の JSON だけを返す（各県について書く。軍を動かさない県も domestic は書く）:
+{"factions": [{"pref": "県名", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "diplomacy": [], "statement": "声明（口調どおり40字以内、無ければ空）", "domestic": "この週の自県の内政（外から見て分かる形で30字以内）", "reaction": "${pfName(P.home)}（プレイヤー）の動きへの受け止め（20字以内、無ければ空）"}]}`;
   }
   function gmPrompt(g, orders, diplo, note, statements) {
     const P = g.pref;
@@ -1535,7 +1542,13 @@ ${report.map((r) => '- ' + r.text).join('\n') || '大きな戦いはなかった
   const NAISEI = 'naisei';
   const WAR_PHASE = { naisei: '県庁が指示を整理しています…', think: '各県が動いています…', judge: '審判 AI が全員の動きを審査しています…', report: '結果をまとめています…', talk: '返事を待っています…' };
   const govName = (f) => `${PF[f].full}知事`;
-  function pushMsg(g, id, m) { g.chats[id] = [...arr(g.chats[id]), { date: g.date, ...m }].slice(-80); }
+  function pushMsg(g, id, m) {
+    const list = [...arr(g.chats[id]), { date: g.date, ...m }].slice(-80);
+    // 各県のまとめは新しい 8 件だけ残す（保存の大きさを抑える）
+    let n = 0;
+    for (let i = list.length - 1; i >= 0; i--) if (list[i].digest) { n++; if (n > 8) { const { digest, ...rest } = list[i]; list[i] = rest; } }
+    g.chats[id] = list;
+  }
   function naiseiPrompt(g, text) {
     const P = g.pref;
     const fs = warFactions(g);
@@ -1584,9 +1597,10 @@ ${res.report.slice(0, 24).map((r) => '- ' + r.text).join('\n') || '大きな動�
 ${res.rejected.length ? '【実行できなかった命令】' + res.rejected.join('／') : ''}
 ${res.verdict ? `【施策の判定】${{ success: '成功', partial: '一部成功', failure: '失敗' }[res.verdict.outcome]}: ${res.verdict.reason}` : ''}
 【声明】${res.statements.map((s) => `${pfName(s.f)}「${s.text}」`).join('／') || 'なし'}
+【各県の反応と内政】${arr(res.digest).slice(0, 10).map((d) => `${PF[d.f].short}: ${[d.reaction, d.domestic].filter(Boolean).join('／')}`).join('｜') || 'なし'}
 【審判の総評】${res.gmNotes || 'なし'}
 次の JSON だけを返す:
-{"report": "状況の説明（3〜6文。わが県に関わる結果を先に、次に周りの大きな動き、最後にいまの状況で気をつけること・次の選択肢を一言。兵の数などの数字は書かず言葉で）"}`;
+{"report": "状況の説明（3〜6文。わが県に関わる結果を先に、次に周りの大きな動き、次に周りの県の反応で特に大事なもの、最後にいまの状況で気をつけること・次の選択肢を一言。兵の数などの数字は書かず言葉で）"}`;
   }
   function governorPrompt(g, e, text, via = '') {
     const P = g.pref;
@@ -1660,6 +1674,7 @@ ${via ? `（${pfName(P.home)}の使者が、知事補佐の言葉として伝え
     const statements = [];
     const rejected = [];
     const messages = [];
+    const digest = [];
     const take = (f, o) => {
       const c = checkOrder(w, f, o, used);
       if (c.err) { if (f === home) rejected.push(c.err); return; }
@@ -1674,6 +1689,7 @@ ${via ? `（${pfName(P.home)}の使者が、知事補佐の言葉として伝え
       arr(r.diplomacy).slice(0, 4).forEach((o) => { const d = checkDiplo(w, f, o); if (d && d.to !== home) diplo.push(d); });
       const st = str(r.statement).trim().slice(0, 60);
       if (st) statements.push({ f, text: st });
+      digest.push({ f, domestic: str(r.domestic).trim().slice(0, 50), reaction: str(r.reaction).trim().slice(0, 40) });
       const mp = str(r.message_to_player).trim().slice(0, 200);
       if (mp) messages.push({ f, text: mp });
       const e = entOf(w, f);
@@ -1747,7 +1763,16 @@ ${via ? `（${pfName(P.home)}の使者が、知事補佐の言葉として伝え
     });
     report.sort((a, b) => (b.good || b.bad ? 1 : 0) - (a.good || a.bad ? 1 : 0));
     const myN = (after[home] || { ds: [] }).ds.length;
-    const out = { days, report, statements: statements.slice(0, 12), judged, verdict, rejected, gmNotes: gm ? str(gm.notes).slice(0, 120) : '', changed, myN };
+    // 各県の反応と内政のまとめ（プレイヤーに近い県から）
+    const dg = digest.filter((d) => after[d.f]).map((d) => {
+      const acts = final.filter((o) => o.f === d.f && (o.type === 'attack' || o.type === 'sea')).map((o) => dShort(o.to));
+      const won = report.filter((r) => r.k === 'battle' && r.text.startsWith(pfName(d.f))).length;
+      const st = statements.find((x) => x.f === d.f);
+      const dp = diplo.filter((x) => x.f === d.f).map((x) => x.type === 'propose' ? `${PF[x.to].short}へ${KIND_NAME[x.kind]}` : x.type === 'break' ? `${PF[x.with].short}との約束を破棄` : '申し入れに返事');
+      return { f: d.f, near: nearMe.has(d.f) ? 1 : 0, domestic: d.domestic, reaction: d.reaction, acts: acts.slice(0, 3), dp: dp.slice(0, 2), st: st ? st.text : '', won };
+    }).filter((d) => d.domestic || d.reaction || d.acts.length || d.dp.length || d.st)
+      .sort((a, b) => b.near - a.near || (talked.has(b.f) ? 1 : 0) - (talked.has(a.f) ? 1 : 0));
+    const out = { digest: dg, days, report, statements: statements.slice(0, 12), judged, verdict, rejected, gmNotes: gm ? str(gm.notes).slice(0, 120) : '', changed, myN };
     w.log.push({ t: 'war', turn: step, date: w.date, days, note: text.slice(0, 200), report, statements: out.statements, judged, verdict, rejected, gmNotes: out.gmNotes, headline: '', story: '', mine: myN });
     if (myN === DIST_IDS.length) { w.status = 'ended'; w.log.push({ t: 'end', title: '日本統一', text: `${pfName(home)}のもとに、全国のすべての区画がひとつになった。割れた日本は、あなたの手で再び一つの国になった。` }); }
     else if (!myN) { w.status = 'ended'; w.log.push({ t: 'end', title: `${pfName(home)}の滅亡`, text: `最後の拠点を失い、${pfName(home)}の政府は消えた。` }); }
@@ -1841,7 +1866,7 @@ ${via ? `（${pfName(P.home)}の使者が、知事補佐の言葉として伝え
           try { rep = await smp.json(reportPrompt(w, text, res), opt('quick')); } catch (err) { if (err && err.code === 'cancelled') throw err; }
           const lines = res.report.filter((x) => x.good || x.bad).slice(0, 8).map((x) => ({ text: x.text, good: !!x.good, bad: !!x.bad }));
           const body = rep && str(rep.report).trim() ? str(rep.report).slice(0, 800) : res.report.slice(0, 5).map((x) => x.text).join('。');
-          pushMsg(w, NAISEI, { role: 'sys', text: body, lines, days: res.days, verdict: res.verdict, rejected: res.rejected.slice(0, 4) });
+          pushMsg(w, NAISEI, { role: 'sys', text: body, lines, days: res.days, verdict: res.verdict, rejected: res.rejected.slice(0, 4), digest: res.digest });
           w.chronicle.push(`${w.turn}｜${w.date}｜${text.slice(0, 30)} → ${res.report.slice(0, 2).map((x) => x.text).join('／').slice(0, 60)}`);
           const end = w.log[w.log.length - 1];
           if (end && end.t === 'end') pushMsg(w, NAISEI, { role: 'sys', text: `【${end.title}】${end.text}` });
@@ -2079,7 +2104,7 @@ ${recentReport(g, 8)}`;
       if (m.role === 'me') return `<div class="wm me">${esc(m.text)}</div>`;
       if (m.role === 'sys') {
         const vb = m.verdict ? `<div class="verdict"><span class="badge ${m.verdict.outcome}">${{ success: '成功', partial: '一部成功', failure: '失敗' }[m.verdict.outcome]}</span>${esc(m.verdict.reason)}</div>` : '';
-        return `<div class="wm sys">${m.days ? `<span class="who">${esc(m.date)}・${m.days}日が過ぎた</span>` : ''}<div>${esc(m.text)}</div>${vb}${arr(m.lines).length ? `<div class="evlist">${m.lines.map((x) => `<div class="${x.good ? 'good' : x.bad ? 'bad' : ''}">${esc(x.text)}</div>`).join('')}</div>` : ''}${arr(m.rejected).length ? `<div class="muted" style="font-size:13px">実行できなかった: ${m.rejected.map(esc).join('／')}</div>` : ''}</div>`;
+        return `<div class="wm sys">${m.days ? `<span class="who">${esc(m.date)}・${m.days}日が過ぎた</span>` : ''}<div>${esc(m.text)}</div>${vb}${arr(m.lines).length ? `<div class="evlist">${m.lines.map((x) => `<div class="${x.good ? 'good' : x.bad ? 'bad' : ''}">${esc(x.text)}</div>`).join('')}</div>` : ''}${arr(m.rejected).length ? `<div class="muted" style="font-size:13px">実行できなかった: ${m.rejected.map(esc).join('／')}</div>` : ''}${arr(m.digest).length ? `<details class="wdig" open><summary>各県の反応と内政（${m.digest.length}県）</summary>${m.digest.map((d) => `<div class="wdr"><b><span class="swatch" style="background:${factionColor(d.f, P.home)}"></span>${esc(PF[d.f] ? PF[d.f].full : d.f)}${d.near ? '<small>隣</small>' : ''}</b>${d.reaction ? `<div>反応: ${esc(d.reaction)}</div>` : ''}${d.domestic ? `<div>内政: ${esc(d.domestic)}</div>` : ''}${d.acts.length ? `<div>軍事: ${d.acts.map(esc).join('・')}へ攻撃</div>` : ''}${d.dp.length ? `<div>外交: ${d.dp.map(esc).join('・')}</div>` : ''}${d.st ? `<div>声明「${esc(d.st)}」</div>` : ''}</div>`).join('')}</details>` : ''}</div>`;
       }
       return `<div class="wm them"><span class="who">${esc(name)}</span>${esc(m.text)}</div>`;
     }).join('');

@@ -35,12 +35,12 @@ const FAKE = () => {
       if (input.startsWith('【勢力AI・まとめ】')) {
         await wait(150);
         const blocks = input.split('\n■').slice(1);
-        return { factions: blocks.map((b) => ({ pref: b.slice(0, b.indexOf('（')), ...plan(b), statement: '' })) };
+        return { factions: blocks.map((b) => ({ pref: b.slice(0, b.indexOf('（')), ...plan(b), statement: '', domestic: '港の整備を進めている' })) };
       }
       if (input.startsWith('【勢力AI】')) {
         await wait(120);
         const me = input.match(/、(.+?)の暫定政府/)[1];
-        return { thought: '様子を見つつ隙を突く', ...plan(input), statement: me === '宮崎県' ? '宮崎は屈せんど' : '', message_to_player: me === '宮崎県' ? '延岡に手を出すなら、こっちも黙っとらんど。' : '' };
+        return { thought: '様子を見つつ隙を突く', ...plan(input), statement: me === '宮崎県' ? '宮崎は屈せんど' : '', message_to_player: me === '宮崎県' ? '延岡に手を出すなら、こっちも黙っとらんど。' : '', domestic: '若者を集めて自警団を作っている', reaction: me === '宮崎県' ? '大分の動きに怒っている' : '大分を警戒' };
       }
       if (input.startsWith('【内政の報告】')) { await wait(80); return { report: '延岡への攻撃の結果をご報告します。周りでも動きがありました。次は守りを固めるべきかと。' }; }
       if (input.startsWith('【内政】')) {
@@ -115,6 +115,8 @@ const FAKE = () => {
   await shot('4_busy');
   await pg.waitForFunction(() => !document.querySelector('.wbusy2'), null, { timeout: 15000 }); await pg.waitForTimeout(300);
   await shot('5_report');
+  const digest = await pg.$$eval('.wdig .wdr', (x) => x.length);
+  await pg.evaluate(() => document.querySelector('.wdig').scrollIntoView()); await shot('5c_digest');
   const msgs = await pg.$$eval('.wm', (x) => x.map((e) => e.textContent.slice(0, 80)));
   const calls = await pg.evaluate(() => window.__calls.map((c) => c.input.slice(0, 8)));
   const chipsUnread = await pg.$$eval('.wwho .dot', (x) => x.length);
@@ -141,7 +143,7 @@ const FAKE = () => {
   await shot('8_mapbig');
   const st = await pg.evaluate(() => { const o = JSON.parse(localStorage.getItem('__fakedb')); const w = Object.values(o).find((v) => v.kind === 'world'); const P = w.pref; return { v: P.v, turn: w.turn, date: w.date, mine: Object.values(P.d).filter((d) => d.o === 'oita').length, miyazaki1: P.d.miyazaki1.o, alliances: P.alliances.map((a) => a.name + ':' + a.members.join(',')), chats: Object.keys(o).filter((k) => k.includes('/chats/')).map((k) => k.split('/').pop()) }; });
   const overflow = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  console.log({ envoy, selTitle, inserted, dateAfterQ, msgs, calls, chipsUnread, gov, miyazakiMsg, st, overflow, errs });
+  console.log({ digest, envoy, selTitle, inserted, dateAfterQ, msgs, calls, chipsUnread, gov, miyazakiMsg, st, overflow, errs });
 
   // PC: ホイールで拡大、ドラッグで移動
   const ctx2 = await b.newContext({ viewport: { width: 1280, height: 800 } });
