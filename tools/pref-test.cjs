@@ -46,12 +46,13 @@ const FAKE = () => {
       if (input.startsWith('【内政】')) {
         await wait(150);
         const said = input.slice(input.lastIndexOf('知事補佐: ') + 6, input.indexOf('\n', input.lastIndexOf('知事補佐: ')));
+        if (said.includes('使い')) return { reply: '秘書官「すぐに使いを出しますね」', orders: [], policy: '', envoys: [{ pref: '福岡県', message: '組もうや、と補佐が申しております' }], advance: false, days: 1 };
         if (said.includes('兵力は')) return { reply: '現在の兵は合計44です。', orders: [], policy: '', advance: false, days: 1 };
         return { reply: '承知しました。県南から延岡へ兵を出します。', orders: [{ type: 'attack', from: 'oita2', to: 'miyazaki1', n: 6 }, { type: 'attack', from: 'oita0', to: 'hokkaido0', n: 3 }], policy: '漁船を集めて補給線を作る', advance: true, days: 3 };
       }
       if (input.startsWith('【知事】')) {
         await wait(120);
-        const ally = input.slice(input.lastIndexOf('プレイヤー: ')).includes('同盟');
+        const ally = /同盟|組/.test(input.slice(input.lastIndexOf('プレイヤー: ')));
         return { reply: ally ? 'よかたい、組もうや。ただし裏切ったら許さんばい。' : '何の用ね。', relation_delta: ally ? 8 : 0, agreement: ally ? 'alliance' : 'none', stance: ally ? '友好' : '警戒', memo: ally ? '大分と同盟を結んだ' : '' };
       }
       if (input.startsWith('【審判】')) {
@@ -117,10 +118,16 @@ const FAKE = () => {
   const msgs = await pg.$$eval('.wm', (x) => x.map((e) => e.textContent.slice(0, 80)));
   const calls = await pg.evaluate(() => window.__calls.map((c) => c.input.slice(0, 8)));
   const chipsUnread = await pg.$$eval('.wwho .dot', (x) => x.length);
-  // 熊本県知事と同盟の交渉
+  // 幹部に使者を頼む（福岡）
+  await pg.tap('[data-who="naisei"]'); await pg.waitForTimeout(100);
+  await pg.fill('#wcmd', '福岡に使いを出して、組もうと伝えてくれ'); await pg.tap('#wsend');
+  await pg.waitForFunction(() => !document.querySelector('.wbusy2'), null, { timeout: 15000 }); await pg.waitForTimeout(200);
+  const envoy = await pg.$$eval('.wm.sys', (x) => x.at(-1).textContent);
+  await shot('5b_envoy');
+  // 熊本県知事と同盟の交渉（「組もう」だけで通じるか）
   await tapD('kumamoto1');
   await pg.tap('#wtalk'); await pg.waitForTimeout(150);
-  await pg.fill('#wcmd', '同盟を結ばないか。宮崎に共に備えたい'); await pg.tap('#wsend');
+  await pg.fill('#wcmd', '組もうや。宮崎に一緒に備えたい'); await pg.tap('#wsend');
   await pg.waitForFunction(() => !document.querySelector('.wbusy2'), null, { timeout: 15000 }); await pg.waitForTimeout(300);
   await shot('6_governor');
   const gov = await pg.$$eval('.wm', (x) => x.map((e) => e.textContent.slice(0, 60)));
@@ -134,7 +141,7 @@ const FAKE = () => {
   await shot('8_mapbig');
   const st = await pg.evaluate(() => { const o = JSON.parse(localStorage.getItem('__fakedb')); const w = Object.values(o).find((v) => v.kind === 'world'); const P = w.pref; return { v: P.v, turn: w.turn, date: w.date, mine: Object.values(P.d).filter((d) => d.o === 'oita').length, miyazaki1: P.d.miyazaki1.o, alliances: P.alliances.map((a) => a.name + ':' + a.members.join(',')), chats: Object.keys(o).filter((k) => k.includes('/chats/')).map((k) => k.split('/').pop()) }; });
   const overflow = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  console.log({ selTitle, inserted, dateAfterQ, msgs, calls, chipsUnread, gov, miyazakiMsg, st, overflow, errs });
+  console.log({ envoy, selTitle, inserted, dateAfterQ, msgs, calls, chipsUnread, gov, miyazakiMsg, st, overflow, errs });
 
   // PC: ホイールで拡大、ドラッグで移動
   const ctx2 = await b.newContext({ viewport: { width: 1280, height: 800 } });

@@ -491,7 +491,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 (() => {
   // ================= 基本 =================
   const SAVE_KEY = 'banshoroku.saves.v2';
-  const APP_VERSION = '第23版（12月2日）';
+  const APP_VERSION = '第24版（12月2日）';
   const ENT_STATUS = ['生存', '負傷', '重傷', '戦闘不能', '拘束', '逃走', '行方不明', '死亡'];
   const S = { sample: null, aiChecked: false, G: null, busy: false, ctl: null, sheet: null, full: false, variants: null, chatWith: null, chatBusy: false, toast: '', showSugg: false, itemSel: null, histOpen: false };
   const app = document.getElementById('app');
@@ -1458,7 +1458,7 @@ ${lines.join('\n')}
 【あなたの人物設定】性格: ${pe.personality || H.temper}／口調: ${pe.speech || H.speech}／大事にするもの: ${pe.values || H.full + 'の存続'}／絶対にしないこと: ${pe.never || '理由もなく県を明け渡す'}
 【あなたの県の強み】${H.spec}
 【覚えていること】${arr(e.memory).slice(-6).join('／') || 'とくになし'}
-【プレイヤー（${pfName(P.home)}）への好感】${num(e.relation, 0)}（−100〜100）${chat ? '\n【プレイヤーとの最近の会話】' + chat : ''}
+【プレイヤー（${pfName(P.home)}）への好感】${num(e.relation, 0)}（−100〜100）${arr(e.deals).length ? '\n【プレイヤーと交わした約束（守る）】' + e.deals.map((d) => d.text).join('／') : ''}${chat ? '\n【プレイヤーとの最近の会話】' + chat : ''}
 【日付】${g.date}
 【プレイヤーへの構え】${e.stance || '様子見'}
 【あなたの領土】${mine.length}区画・兵${fs[fid].troops}
@@ -1560,7 +1560,7 @@ ${report.map((r) => '- ' + r.text).join('\n') || '大きな戦いはなかった
     const mine = fs[home] ? fs[home].ds : [];
     const nbs = fs[home] ? neighborsOf(g, home, fs) : [];
     const hist = arr(g.chats[NAISEI]).slice(-10).map((m) => `${m.role === 'me' ? '知事補佐' : m.role === 'sys' ? '（報告）' : '幹部'}: ${str(m.text).slice(0, 200)}`).join('\n');
-    const talks = g.entities.filter((e) => arr(g.chats[e.id]).length).slice(0, 8).map((e) => `- ${govName(e.pref)}（好感${e.relation}・${e.stance || '様子見'}）: ${arr(g.chats[e.id]).slice(-2).map((m) => `${m.role === 'me' ? 'こちら' : '相手'}「${str(m.text).slice(0, 60)}」`).join(' ')}`).join('\n');
+    const talks = g.entities.filter((e) => arr(g.chats[e.id]).length).slice(0, 8).map((e) => `- ${govName(e.pref)}（好感${e.relation}・${e.stance || '様子見'}${arr(e.deals).length ? '・約束: ' + e.deals.map((d) => d.text).join('／') : ''}${e.offer ? '・相手の提案: ' + e.offer : ''}）: ${arr(g.chats[e.id]).slice(-2).map((m) => `${m.role === 'me' ? 'こちら' : '相手'}「${str(m.text).slice(0, 60)}」`).join(' ')}`).join('\n');
     return `【内政】あなたは${H.full}の暫定政府で、内政と軍事を取りまとめる幹部たち（県庁の参謀）。知事補佐（プレイヤー）の文章での指示を受け、実行できる形に直して実行に移す。
 ${staffText(g)}
 【日付】${g.date}
@@ -1583,11 +1583,13 @@ ${hist || '（はじめて）'}
 - 軍の動きは orders にする: attack（隣の他勢力の区画を攻める）／move（隣の自分の区画へ兵を移す）／sea（海に面した区画から、近くの海沿いの区画へ船で上陸。1 回の指示で 1 つまで）。from と to は区画 id、n は兵の数（その区画の兵を超えない。指示の強さ（全力で・少しだけ 等）に合わせ、守りを残した妥当な数をあなたたちが決める）。
 - 戦いの結果はゲームが計算する（攻め側の兵 > 守り × 1.25 で占領。県庁は守り ×1.2、橋・トンネル越しや上陸は攻め側が不利）。勝ち目の薄い攻撃を命じられたら、実行はするが危険を一言伝える。
 - 軍事以外の施策（徴兵・物資の調達・宣伝・密偵・防衛工事・産業など）は policy に一文でまとめる（実現できるかは審判が判定する）。
-- 他県との外交（同盟・不可侵・降伏の勧告など）は、知事補佐が相手の知事と直接話して決める。あなたたちは助言だけをし、勝手に外交を決めない。
+- 【言葉は普通の人が受け取る意味で汲み取る】指示があいまいでも、文脈から当たり前に分かることは汲み取ってそのまま動く。いちいち細かく確認を求めない（例:「延岡を取れ」= 勝てるだけの兵で攻める、「守りを固めろ」= 前線の区画へ兵を寄せる、「熊本と組んだから一緒に宮崎を攻めるぞ」= 宮崎へ攻める）。本当に決められないときだけ、案を出して聞く。
+- 他県との外交は、知事補佐が相手の知事と直接話すのが基本。ただし補佐が「熊本に同盟を持ちかけてくれ」「福岡に使いを出して」のように頼んだら、envoys に使者を立てる（pref = 相手の県、message = 補佐の意図どおりに相手へ伝える言葉）。使者の返事はすぐに届く。頼まれていない外交を勝手にしない。
 - 質問・相談・確認だけで何も実行しないなら advance を false。命令や施策を実行する、または「様子を見る」「時間を進める」なら true。
 - days は実行にかかる日数（1〜7。小競り合いや移動は 1〜3、大きな作戦や様子見は 3〜7）。
 次の JSON だけを返す:
-{"reply": "幹部たちの返事（1〜3人が話す。話す人ごとに改行し、「秘書官の〇〇「……」」の形で。全体で2〜5文）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "policy": "", "advance": true, "days": 3}`;
+{"reply": "幹部たちの返事（1〜3人が話す。話す人ごとに改行し、「秘書官の〇〇「……」」の形で。全体で2〜5文）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "policy": "", "envoys": [{"pref": "県名", "message": "相手に伝える言葉"}], "advance": true, "days": 3}
+使者だけを送って軍も施策も動かさないなら advance は false。`;
   }
   function reportPrompt(g, text, res) {
     const H = PF[g.pref.home];
@@ -1603,7 +1605,7 @@ ${res.verdict ? `【施策の判定】${{ success: '成功', partial: '一部成
 次の JSON だけを返す:
 {"report": "幹部たちからの報告（1〜3人が話す。話す人ごとに改行し、「防衛担当の〇〇「……」」の形で。わが県に関わることを先に、周りの大きな動き、県民の様子（不安・喜び・街の空気）を一つ、最後に次に考えるべきことを一言。全体で4〜8文。兵の数などの数字は書かず、気持ちのこもった言葉で）"}`;
   }
-  function governorPrompt(g, e, text) {
+  function governorPrompt(g, e, text, via = '') {
     const P = g.pref;
     const f = e.pref;
     const H = PF[f];
@@ -1615,18 +1617,24 @@ ${warChatContext(g, e)}
 【あなたの県の強み】${H.spec}
 【プレイヤーへの好感】${e.relation}（−100〜100）／いまの構え: ${e.stance || '様子見'}
 【覚えていること】${arr(e.memory).slice(-6).join('／') || 'とくになし'}
+【プレイヤーとの今の関係】${allied(g, P.home, f) ? '同盟中' : pacted(g, P.home, f) ? '不可侵の約束あり' : '約束なし'}${arr(e.deals).length ? '／交わした約束: ' + e.deals.map((d) => d.text).join('／') : ''}
+【あなたが前に持ちかけた提案・条件】${e.offer || 'なし'}
 【これまでのやり取り】
 ${hist || '（はじめて）'}
-プレイヤー: ${text}
+${via ? `（${pfName(P.home)}の使者が、知事補佐の言葉として伝えに来た）` : ''}プレイヤー: ${text}
 
 決まり:
 - 人物設定の性格・口調を必ず守る。自分の県の利益と生き残りで考える。プレイヤーに好かれるために性格を曲げない。都合のよすぎる約束はしない。
 - ただし冷たい事務的な受け答えにしない。あなたは感情のある一人の人間で、県民を背負っている。方言で、喜び・怒り・不安・誇り・ユーモアを見せ、自分の県の名物や土地の話、相手への興味や皮肉も交えて、生きた会話にする。好感が高い相手には打ち解けた態度、低い相手には警戒や棘を見せるが、それも感情として表す。
 - プレイヤーの発言の意図を勝手に言い換えない（疑うのは自由だが、それはあなたの推測として話す）。
-- 合意（agreement）は、プレイヤーがはっきり申し出て、あなたが受け入れると決めたときだけ: alliance = 同盟（互いに攻めない味方）／pact = 不可侵の約束（8週間）／merge = あなたの県がプレイヤーの勢力に加わる（降伏・合併。よほど追い詰められたときだけ）／break = あなたがプレイヤーとの同盟・約束を破棄する。条件がまだ満たされていない・迷っている・断るなら none。
+- 【言葉は普通の人が受け取る意味で汲み取る】言葉が足りなくても、文脈から当たり前に分かることを、いちいち明言させたり確認を求めたりしない。例:「組もう」「手を結ぼう」「仲間にならんか」「一緒に〇〇を倒そう」= 同盟の申し出（同盟なら当然お互い攻めない）。「お互い手を出さんでおこう」「休戦しよう」「今は争うのはやめよう」= 不可侵の申し出。「うちに来い」「降れ」「一緒の県になろう」= 合併の勧告。
+- あなたが前に持ちかけた提案・条件に、プレイヤーが「いいよ」「それでいこう」「わかった」などと応じたら、それで合意が成立する。
+- 合意（agreement）の種類: alliance = 同盟（互いに攻めない味方）／pact = 不可侵の約束（8週間）／merge = あなたの県がプレイヤーの勢力に加わる（降伏・合併。よほど追い詰められたときだけ）／break = あなたがプレイヤーとの同盟・約束を破棄する／none = まだ合意していない。受けるか断るかは、あなたの性格・損得・好感で決める（すぐ受けてもいいし、条件を出してもいい）。
+- 【返事と合意を食い違わせない】返事の中で受け入れた（「よか、組もう」など）なら、agreement に必ずその種類を入れる。受け入れていないなら none。条件付きで迷っているなら、その条件を offer に書く（次にプレイヤーが条件をのめば成立）。
+- 同盟・不可侵・合併以外の約束（一緒に攻める相手、物資や食料の融通、情報を流す、取った土地の分け方など）が成立したら、deal に一文で書く。あなたはその約束を守る（破るなら、それが性格に合い、相応の理由があるときだけ）。
 - 2〜5文で答える。はぐらかすだけで終えず、条件を出す・探る・断る・脅すなど、何か一つは話を動かす。兵の数などの数字は口にしない（「うちの守りは固か」のように言葉で）。
 次の JSON だけを返す:
-{"reply": "${govName(f)}の返事", "relation_delta": -10〜10 の整数, "agreement": "none", "stance": "友好 か 中立 か 警戒 か 敵対", "memo": "この先も覚えておくこと（約束・脅し・取引など。無ければ空文字。30字以内）"}`;
+{"reply": "${govName(f)}の返事", "relation_delta": -10〜10 の整数, "agreement": "none", "offer": "あなたが今プレイヤーに持ちかけている提案・条件（無ければ空文字）", "deal": "", "stance": "友好 か 中立 か 警戒 か 敵対", "memo": "この先も覚えておくこと（脅し・恩・恨みなど。無ければ空文字。30字以内）"}`;
   }
 
   // 世界を days 日進める（各県の AI → 審判 → ゲームの計算）。w は書き換えてよい複製
@@ -1786,6 +1794,36 @@ ${hist || '（はじめて）'}
     }
     return '';
   }
+  // 知事との会話 1 往復（直接、または使者）。合意・約束を反映する
+  async function talkGovernor(w, base, eid, text, opt, via, changed) {
+    const smp = await getSample();
+    const e = w.entities.find((x) => x.id === eid);
+    if (!e || e.status === '滅亡') throw { code: 'invalid_json' };
+    const be = base.entities.find((x) => x.id === eid) || e;
+    const r = await smp.json(governorPrompt(base, be, text, via), opt(tierOf()));
+    if (!r || typeof r !== 'object' || !str(r.reply).trim()) throw { code: 'invalid_json' };
+    const reply = str(r.reply).slice(0, 600);
+    if (via) pushMsg(w, eid, { role: 'me', text: `（使者）${text}` });
+    pushMsg(w, eid, { role: 'them', text: reply });
+    changed.add(eid);
+    e.relation = clamp(e.relation + clamp(Math.round(num(r.relation_delta, 0)), -10, 10), -100, 100);
+    if (['友好', '中立', '警戒', '敵対'].includes(r.stance)) e.stance = r.stance;
+    e.offer = str(r.offer).trim().slice(0, 80);
+    if (str(r.memo).trim()) e.memory = [...arr(e.memory), `${w.date}の会談: ${str(r.memo).slice(0, 40)}`].slice(-8);
+    const kind = str(r.agreement);
+    let done = applyAgreement(w, e.pref, kind);
+    const deal = str(r.deal).trim().slice(0, 60);
+    if (deal) { e.deals = [...arr(e.deals), { text: deal, date: w.date }].slice(-6); done = done ? `${done}。約束: ${deal}` : `約束: ${deal}`; }
+    if (done) {
+      if (kind !== 'none') e.offer = '';
+      pushMsg(w, eid, { role: 'sys', text: done });
+      w.pref.pre = [...arr(w.pref.pre), { k: 'diplo', text: `${govName(e.pref)}と: ${done}`, good: kind !== 'break', bad: kind === 'break' }];
+      w.chronicle.push(`${w.turn}｜${w.date}｜${govName(e.pref)}との会談: ${done}`);
+      e.memory = [...arr(e.memory), `${w.date}: ${done}`].slice(-8);
+      if (kind === 'merge') { S.wwith = NAISEI; changed.add(NAISEI); }
+    }
+    return { reply, done };
+  }
   async function sendWar(text) {
     text = str(text).trim();
     if (!text || S.busy || !S.G || S.G.status !== 'playing') return;
@@ -1805,6 +1843,12 @@ ${hist || '（はじめて）'}
         const r = await smp.json(naiseiPrompt(base, text), opt(tierOf()));
         if (!r || typeof r !== 'object' || !str(r.reply).trim()) throw { code: 'invalid_json' };
         pushMsg(w, NAISEI, { role: 'them', text: str(r.reply).slice(0, 600) });
+        const envoys = arr(r.envoys).map((v) => ({ e: entOf(w, pfId(v && v.pref)), msg: str(v && v.message).trim().slice(0, 400) })).filter((v) => v.e && v.e.status !== '滅亡' && v.msg).slice(0, 2);
+        if (envoys.length) {
+          S.warPhase = 'talk'; renderWar();
+          const outs = await Promise.all(envoys.map((v) => talkGovernor(w, clone(w), v.e.id, v.msg, opt, 'envoy', changed)));
+          envoys.forEach((v, i) => pushMsg(w, NAISEI, { role: 'sys', text: `使者が${govName(v.e.pref)}から返事を持ち帰った:\n「${outs[i].reply}」${outs[i].done ? '\n→ ' + outs[i].done : ''}` }));
+        }
         if (r.advance !== false) {
           const res = await worldStep(w, smp, opt, arr(r.orders), str(r.policy).trim().slice(0, 200), clamp(Math.round(num(r.days, 3)), 1, 7), text);
           res.changed.forEach((id) => changed.add(id));
@@ -1819,23 +1863,7 @@ ${hist || '（はじめて）'}
           if (end && end.t === 'end') pushMsg(w, NAISEI, { role: 'sys', text: `【${end.title}】${end.text}` });
         }
       } else {
-        const e = w.entities.find((x) => x.id === who);
-        if (!e || e.status === '滅亡') throw { code: 'invalid_json' };
-        const be = base.entities.find((x) => x.id === who);
-        const r = await smp.json(governorPrompt(base, be, text), opt(tierOf()));
-        if (!r || typeof r !== 'object' || !str(r.reply).trim()) throw { code: 'invalid_json' };
-        pushMsg(w, who, { role: 'them', text: str(r.reply).slice(0, 600) });
-        e.relation = clamp(e.relation + clamp(Math.round(num(r.relation_delta, 0)), -10, 10), -100, 100);
-        if (['友好', '中立', '警戒', '敵対'].includes(r.stance)) e.stance = r.stance;
-        if (str(r.memo).trim()) e.memory = [...arr(e.memory), `${w.date}の会談: ${str(r.memo).slice(0, 40)}`].slice(-8);
-        const done = applyAgreement(w, e.pref, str(r.agreement));
-        if (done) {
-          pushMsg(w, who, { role: 'sys', text: done });
-          w.pref.pre = [...arr(w.pref.pre), { k: 'diplo', text: done, good: str(r.agreement) !== 'break', bad: str(r.agreement) === 'break' }];
-          w.chronicle.push(`${w.turn}｜${w.date}｜${govName(e.pref)}との会談: ${done}`);
-          e.memory = [...arr(e.memory), `${w.date}: ${done}`].slice(-8);
-          if (str(r.agreement) === 'merge') { S.wwith = NAISEI; changed.add(NAISEI); }
-        }
+        await talkGovernor(w, base, who, text, opt, '', changed);
       }
       S.G = w;
       save();
