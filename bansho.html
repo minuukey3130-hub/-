@@ -491,7 +491,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 (() => {
   // ================= 基本 =================
   const SAVE_KEY = 'banshoroku.saves.v2';
-  const APP_VERSION = '第24版（12月2日）';
+  const APP_VERSION = '第25版（12月2日）';
   const ENT_STATUS = ['生存', '負傷', '重傷', '戦闘不能', '拘束', '逃走', '行方不明', '死亡'];
   const S = { sample: null, aiChecked: false, G: null, busy: false, ctl: null, sheet: null, full: false, variants: null, chatWith: null, chatBusy: false, toast: '', showSugg: false, itemSel: null, histOpen: false };
   const app = document.getElementById('app');
@@ -1441,7 +1441,7 @@ ${lines.join('\n')}
   const ORDER_RULES = `- 命令（orders）: attack = 隣の他勢力の区画を攻める／move = 隣の自分の区画へ兵を移す／sea = 海に面した区画から、海に面した別の区画へ船で上陸（勢力ごとに 1 手に 1 回、攻め側は不利）。from と to は区画 id、n は出す兵の数（その区画の兵を超えない）。
 - 戦いはゲームが計算する: 攻め側の兵の合計が、守り側の兵 ×1.25（県庁の区画はさらに ×1.2、橋・トンネル越しや上陸は攻め側が不利）を上回れば占領。下回れば攻め側が大きく損をする。兵を出した区画は手薄になる。
 - 同盟・不可侵の相手は攻撃できない。毎手、各区画の兵は少しずつ補充される。
-- 外交（diplomacy）: propose = 申し入れ（kind: alliance 同盟／pact 不可侵の約束・8手／merge 相手をあなたの勢力に合併させる＝降伏勧告）、respond = 届いた申し入れへの返事（id と accept）、break = 同盟・約束の破棄（信用を失う）。`;
+- 外交（diplomacy）: propose = 申し入れ（kind: alliance 同盟／pact 不可侵の約束・8手／merge 相手をあなたの勢力に合併させる＝降伏勧告）、respond = 届いた申し入れへの返事（id と accept）、break = 同盟・約束の破棄（信用を失う）。乱世なので、共通の敵がいる・自分が弱いなら迷わず同盟を組みにいく。不可侵は「組む気はないが今は争いたくない」ときだけ。`;
   function factionPrompt(g, fid, fs) {
     const P = g.pref;
     const e = entOf(g, fid) || {};
@@ -1624,7 +1624,8 @@ ${hist || '（はじめて）'}
 ${via ? `（${pfName(P.home)}の使者が、知事補佐の言葉として伝えに来た）` : ''}プレイヤー: ${text}
 
 決まり:
-- 人物設定の性格・口調を必ず守る。自分の県の利益と生き残りで考える。プレイヤーに好かれるために性格を曲げない。都合のよすぎる約束はしない。
+- 人物設定の性格・口調を必ず守る。自分の県の利益と生き残りで考える。プレイヤーに好かれるために性格を曲げない。
+- 【乱世の判断】いまは国が割れた非常時で、隣がいつ攻めてくるか分からない。悠長に「まず不可侵から、時間をかけて信頼を」という決まり文句で逃げない。その場で損得を見て、はっきり決める: 共通の敵がいる・自分が弱い・相手が頼りになる・好感が高いなら、その場で同盟を受ける（あるいは自分から持ちかける）。相手が信用できない・利害がぶつかる・自分が圧倒的に強いなら、断るか、具体的な見返り（領土・物資・共同作戦の約束など）を条件に出す。不可侵を選ぶのは、組む気はないが今は争いたくない、という具体的な理由があるときだけ。慎重に段階を踏むのは、人物設定が本当に慎重・疑い深い人物のときだけ。
 - ただし冷たい事務的な受け答えにしない。あなたは感情のある一人の人間で、県民を背負っている。方言で、喜び・怒り・不安・誇り・ユーモアを見せ、自分の県の名物や土地の話、相手への興味や皮肉も交えて、生きた会話にする。好感が高い相手には打ち解けた態度、低い相手には警戒や棘を見せるが、それも感情として表す。
 - プレイヤーの発言の意図を勝手に言い換えない（疑うのは自由だが、それはあなたの推測として話す）。
 - 【言葉は普通の人が受け取る意味で汲み取る】言葉が足りなくても、文脈から当たり前に分かることを、いちいち明言させたり確認を求めたりしない。例:「組もう」「手を結ぼう」「仲間にならんか」「一緒に〇〇を倒そう」= 同盟の申し出（同盟なら当然お互い攻めない）。「お互い手を出さんでおこう」「休戦しよう」「今は争うのはやめよう」= 不可侵の申し出。「うちに来い」「降れ」「一緒の県になろう」= 合併の勧告。
@@ -1886,7 +1887,8 @@ ${via ? `（${pfName(P.home)}の使者が、知事補佐の言葉として伝え
     const it = fs[f] || { ds: [], troops: 0 };
     return `【世界】2026年4月1日、日本は47の都道府県に割れ、各県の暫定政府が統一を争っている。今は${g.date}。
 【プレイヤー】${pfName(P.home)}の知事補佐（${me.ds.length}区画・兵${me.troops}）
-【${e.name}の勢力】${it.ds.length}区画・兵${it.troops}｜${diploText(g, f)}｜隣り合う勢力: ${fs[f] ? neighborsOf(g, f, fs).map((n) => pfName(n)).join('・') : 'なし（滅亡）'}
+【${e.name}の勢力】${it.ds.length}区画・兵${it.troops}｜${diploText(g, f)}｜隣り合う勢力: ${fs[f] ? neighborsOf(g, f, fs).map((n) => `${pfName(n)}（兵${fs[n].troops}）`).join('・') : 'なし（滅亡）'}
+【${e.name}にとっての脅威】${(() => { if (!fs[f]) return 'なし'; const th = neighborsOf(g, f, fs).filter((n) => n !== P.home && !allied(g, f, n)).sort((a, b) => fs[b].troops - fs[a].troops)[0]; return th ? `${pfName(th)}（兵${fs[th].troops}。あなたの${fs[th].troops > it.troops ? '方が弱い' : '方が強い'}）${fs[P.home] && neighborsOf(g, P.home, fs).includes(th) ? '。プレイヤーにとっても隣の脅威（共通の敵）' : ''}` : 'とくになし'; })()}
 【最近の出来事】
 ${recentReport(g, 8)}`;
   }
