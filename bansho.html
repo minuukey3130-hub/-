@@ -491,7 +491,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 (() => {
   // ================= 基本 =================
   const SAVE_KEY = 'banshoroku.saves.v2';
-  const APP_VERSION = '第22版（12月2日）';
+  const APP_VERSION = '第23版（12月2日）';
   const ENT_STATUS = ['生存', '負傷', '重傷', '戦闘不能', '拘束', '逃走', '行方不明', '死亡'];
   const S = { sample: null, aiChecked: false, G: null, busy: false, ctl: null, sheet: null, full: false, variants: null, chatWith: null, chatBusy: false, toast: '', showSugg: false, itemSel: null, histOpen: false };
   const app = document.getElementById('app');
@@ -1177,6 +1177,26 @@ ${lines.join('\n')}
     return `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
   }
   // 古い記録（県単位）や新しい世界を、区画つきの状態にする
+  // 県庁の幹部たち（名前と性格。世界ごとに決まる）
+  const STAFF_SUR = ['佐藤', '高橋', '田中', '渡辺', '中村', '小林', '山口', '松本', '井上', '木村', '清水', '森', '池田', '橋本', '石川', '前田', '藤田', '岡田', '長谷川', '村上'];
+  const STAFF_GIVEN = [['美咲', '女'], ['健太', '男'], ['陽子', '女'], ['大輔', '男'], ['千尋', '女'], ['誠', '男'], ['結衣', '女'], ['翔', '男'], ['恵', '女'], ['剛', '男']];
+  function staffOf(g) {
+    const P = g.pref;
+    if (arr(P.staff).length === 3) return P.staff;
+    const h = hashStr(g.id + 'staff');
+    const pick = (k, list) => list[(h >>> (k * 5)) % list.length];
+    P.staff = [
+      { role: '秘書官', trait: '知事補佐をいちばん近くで支える。面倒見がよく、気配りができて、ときどき冗談も言う。県民の暮らしをいつも気にかけている', name: pick(0, STAFF_SUR) + pick(1, STAFF_GIVEN)[0] },
+      { role: '防衛担当', trait: '元自衛官で熱血。部下と県を守ることに燃えていて、勝てば素直に喜び、負ければ本気で悔しがる', name: pick(2, STAFF_SUR) + pick(3, STAFF_GIVEN)[0] },
+      { role: '財務・物資担当', trait: '心配性でまじめ。物資や県民の生活に無理がかかると、遠慮しつつもはっきり止める。ほめられると照れる', name: pick(4, STAFF_SUR) + pick(5, STAFF_GIVEN)[0] },
+    ];
+    return P.staff;
+  }
+  function staffText(g) {
+    const H = PF[g.pref.home];
+    return `【幹部たち】${staffOf(g).map((x) => `${x.role}の${x.name}（${x.trait}）`).join('／')}
+【話し方】${H.speech}で、人間味のある話し方。知事補佐を信頼し、慕っている。うれしいときは喜び、危ないときは本気で心配し、ねぎらいや冗談も交える。冷たい事務的な口調・箇条書きの報告書のような文にしない。`;
+  }
   function ensureWar(g) {
     const P = g.pref;
     if (P.v >= 3 && P.d) {
@@ -1542,7 +1562,7 @@ ${report.map((r) => '- ' + r.text).join('\n') || '大きな戦いはなかった
     const hist = arr(g.chats[NAISEI]).slice(-10).map((m) => `${m.role === 'me' ? '知事補佐' : m.role === 'sys' ? '（報告）' : '幹部'}: ${str(m.text).slice(0, 200)}`).join('\n');
     const talks = g.entities.filter((e) => arr(g.chats[e.id]).length).slice(0, 8).map((e) => `- ${govName(e.pref)}（好感${e.relation}・${e.stance || '様子見'}）: ${arr(g.chats[e.id]).slice(-2).map((m) => `${m.role === 'me' ? 'こちら' : '相手'}「${str(m.text).slice(0, 60)}」`).join(' ')}`).join('\n');
     return `【内政】あなたは${H.full}の暫定政府で、内政と軍事を取りまとめる幹部たち（県庁の参謀）。知事補佐（プレイヤー）の文章での指示を受け、実行できる形に直して実行に移す。
-【話し方】実務的で率直。${H.speech}が少し混じる丁寧語。
+${staffText(g)}
 【日付】${g.date}
 【わが県の領土】${mine.length}区画・兵${fs[home] ? fs[home].troops : 0}（区画 id（名前）兵／補充／隣の区画）
 ${mine.map((id) => distLine(g, id, home)).join('\n')}
@@ -1567,11 +1587,12 @@ ${hist || '（はじめて）'}
 - 質問・相談・確認だけで何も実行しないなら advance を false。命令や施策を実行する、または「様子を見る」「時間を進める」なら true。
 - days は実行にかかる日数（1〜7。小競り合いや移動は 1〜3、大きな作戦や様子見は 3〜7）。
 次の JSON だけを返す:
-{"reply": "幹部の返事（実行前の受け答え。2〜4文）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "policy": "", "advance": true, "days": 3}`;
+{"reply": "幹部たちの返事（1〜3人が話す。話す人ごとに改行し、「秘書官の〇〇「……」」の形で。全体で2〜5文）", "orders": [{"type": "attack", "from": "区画id", "to": "区画id", "n": 整数}], "policy": "", "advance": true, "days": 3}`;
   }
   function reportPrompt(g, text, res) {
     const H = PF[g.pref.home];
-    return `【内政の報告】あなたは${H.full}の暫定政府の幹部たち。知事補佐の指示「${text}」を実行した結果と、その間（${res.days}日間）の各地の動きを報告する。話し方は実務的で、${H.speech}が少し混じる丁寧語。
+    return `【内政の報告】あなたは${H.full}の暫定政府の幹部たち。知事補佐の指示「${text}」を実行した結果と、その間（${res.days}日間）の各地の動きを報告する。
+${staffText(g)}
 【日付】${g.date}
 【結果】（ゲームが計算したもの。ここにない出来事を作らない。勝敗・数字を変えない）
 ${res.report.slice(0, 24).map((r) => '- ' + r.text).join('\n') || '大きな動きはなかった'}
@@ -1580,7 +1601,7 @@ ${res.verdict ? `【施策の判定】${{ success: '成功', partial: '一部成
 【声明】${res.statements.map((s) => `${pfName(s.f)}「${s.text}」`).join('／') || 'なし'}
 【審判の総評】${res.gmNotes || 'なし'}
 次の JSON だけを返す:
-{"report": "幹部からの報告（3〜6文。わが県に関わることを先に、次に周りの大きな動き。最後に、次に考えるべきことを一言。兵の数などの数字は書かず、言葉で伝える）"}`;
+{"report": "幹部たちからの報告（1〜3人が話す。話す人ごとに改行し、「防衛担当の〇〇「……」」の形で。わが県に関わることを先に、周りの大きな動き、県民の様子（不安・喜び・街の空気）を一つ、最後に次に考えるべきことを一言。全体で4〜8文。兵の数などの数字は書かず、気持ちのこもった言葉で）"}`;
   }
   function governorPrompt(g, e, text) {
     const P = g.pref;
@@ -1600,6 +1621,7 @@ ${hist || '（はじめて）'}
 
 決まり:
 - 人物設定の性格・口調を必ず守る。自分の県の利益と生き残りで考える。プレイヤーに好かれるために性格を曲げない。都合のよすぎる約束はしない。
+- ただし冷たい事務的な受け答えにしない。あなたは感情のある一人の人間で、県民を背負っている。方言で、喜び・怒り・不安・誇り・ユーモアを見せ、自分の県の名物や土地の話、相手への興味や皮肉も交えて、生きた会話にする。好感が高い相手には打ち解けた態度、低い相手には警戒や棘を見せるが、それも感情として表す。
 - プレイヤーの発言の意図を勝手に言い換えない（疑うのは自由だが、それはあなたの推測として話す）。
 - 合意（agreement）は、プレイヤーがはっきり申し出て、あなたが受け入れると決めたときだけ: alliance = 同盟（互いに攻めない味方）／pact = 不可侵の約束（8週間）／merge = あなたの県がプレイヤーの勢力に加わる（降伏・合併。よほど追い詰められたときだけ）／break = あなたがプレイヤーとの同盟・約束を破棄する。条件がまだ満たされていない・迷っている・断るなら none。
 - 2〜5文で答える。はぐらかすだけで終えず、条件を出す・探る・断る・脅すなど、何か一つは話を動かす。兵の数などの数字は口にしない（「うちの守りは固か」のように言葉で）。
@@ -2035,10 +2057,12 @@ ${recentReport(g, 8)}`;
   function warMsgs(g, who) {
     const P = g.pref;
     let list = arr(g.chats[who]);
-    const intro = who === NAISEI ? `<div class="wm sys"><b>はじめに</b><div>${esc(g.intro)}</div></div>` : '';
+    const st = staffOf(g);
+    const greet = `${st[0].role}の${st[0].name}「補佐、お待ちしていました。県庁のみんなも、補佐が来てくれて少しほっとしています。ここにいる${st[1].role}の${st[1].name}さん、${st[2].role}の${st[2].name}さんと一緒に、全力で支えますね。まずは何から手をつけましょうか？ 気になることは何でも聞いてください」`;
+    const intro = who === NAISEI ? `<div class="wm sys"><b>はじめに</b><div>${esc(g.intro)}</div></div><div class="wm them"><span class="who">${esc(PF[P.home].full)}庁</span>${esc(greet)}</div>` : '';
     const e = who !== NAISEI ? g.entities.find((x) => x.id === who) : null;
     const hello = e && !list.length ? `<p class="muted" style="margin:0">${esc(govName(e.pref))}と、会談・電話・書簡でやり取りできます。同盟・不可侵・降伏の勧告なども、文章でそのまま持ちかけてください。合意すると地図に反映されます。会話では時間は進みません。</p>` : '';
-    const name = who === NAISEI ? '幹部' : e ? govName(e.pref) : '';
+    const name = who === NAISEI ? `${PF[P.home].full}庁` : e ? govName(e.pref) : '';
     const body = list.map((m) => {
       if (m.role === 'me') return `<div class="wm me">${esc(m.text)}</div>`;
       if (m.role === 'sys') {
@@ -2078,7 +2102,7 @@ ${recentReport(g, 8)}`;
         <button class="btn" id="wins">文に入れる</button>${!own && e && e.status !== '滅亡' ? `<button class="btn" id="wtalk">知事と話す</button>` : ''}</div>`;
     }
     const panel = S.wpanel === 'log' ? warLogPanel(g) : S.wpanel === 'rank' ? warRankPanel(g) : '';
-    const tname = who === NAISEI ? `${PF[P.home].full}庁の幹部（内政・軍事）` : govName(g.entities.find((e) => e.id === who).pref);
+    const tname = who === NAISEI ? `${PF[P.home].full}庁の幹部たち（${staffOf(g).map((x) => x.name).join('・')}）` : govName(g.entities.find((e) => e.id === who).pref);
     app.classList.add('war');
     app.innerHTML = `
       <div class="wbar pad"><button class="back" id="home" aria-label="題へ戻る">${ic('back')}</button>
