@@ -410,7 +410,8 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 .warr .last { stroke: #e5484d; stroke-width: 1.4; opacity: 0.9; }
 .warr .last.sea { stroke-dasharray: 3 2; }
 .wlp text, .wld text { pointer-events: none; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: rgba(0, 0, 0, 0.6); fill: #fff; font-weight: 700; stroke-width: 0.2em; stroke-linejoin: round; }
-.wld .nm { font-size: 0.78em; }
+.wld .nm { font-size: 0.85em; }
+.wld .nm.me { fill: #ffe27a; }
 .wld .tr { font-size: 1em; }
 .wld .tr.me { fill: #ffe27a; }
 #wsvg.zfar .wld { display: none; }
@@ -490,7 +491,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
 (() => {
   // ================= 基本 =================
   const SAVE_KEY = 'banshoroku.saves.v2';
-  const APP_VERSION = '第21版（12月1日）';
+  const APP_VERSION = '第22版（12月2日）';
   const ENT_STATUS = ['生存', '負傷', '重傷', '戦闘不能', '拘束', '逃走', '行方不明', '死亡'];
   const S = { sample: null, aiChecked: false, G: null, busy: false, ctl: null, sheet: null, full: false, variants: null, chatWith: null, chatBusy: false, toast: '', showSugg: false, itemSel: null, histOpen: false };
   const app = document.getElementById('app');
@@ -1018,7 +1019,7 @@ svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-widt
       suggestions: [`隣県に使者を送り、不可侵の約束を取りつける`, `県内の物資と人員を把握し、守りを固める`, `${H.spec.split('・')[0]}を武器に、近くの県へ取引を持ちかける`],
       status: 'playing',
       pref: { home, scen, regions, alliances, seaUsedTurn: -1 },
-      intro: `2026年4月1日、朝。\n目を覚ますと、日本は47に割れていた。国の機能は止まり、テレビは各都道府県の「暫定政府樹立」を次々と伝えている。\n\nあなたは${H.full}の知事補佐。知事から県の舵取りを託された。${H.full}の強みは${H.spec.split('・').slice(0, 2).join('と')}。\n${scenText}\n\n【遊び方】すべて文章で進める。話せる相手は、自分の県の幹部（内政・軍事）と、他県の知事。\n・幹部に「延岡に兵10で攻め込め」「守りを固めろ」「漁船を集めて補給線を作れ」のように指示すると、実行され、その日数だけ時間が進んで世界が動く。質問や相談だけなら時間は進まない。\n・他県の知事とは、同盟・不可侵・降伏の勧告などを文章で直接交渉できる。会話では時間は進まない。\n・ほかの46都道府県は、それぞれ別の AI が自分の県のために動く。審判の AI は全員の動きを同じ基準で審査するだけで、勝ち負けの計算はゲームが行う。\n・地図は指でずらしたり、2本指（PC はホイール）で拡大・縮小できる。区画を押すと、その区画の名前を文に入れたり、その県の知事と話したりできる。`,
+      intro: `2026年4月1日、朝。\n目を覚ますと、日本は47に割れていた。国の機能は止まり、テレビは各都道府県の「暫定政府樹立」を次々と伝えている。\n\nあなたは${H.full}の知事補佐。知事から県の舵取りを託された。${H.full}の強みは${H.spec.split('・').slice(0, 2).join('と')}。\n${scenText}\n\n【遊び方】すべて文章で進める。話せる相手は、自分の県の幹部（内政・軍事）と、他県の知事。\n・幹部に「延岡に攻め込め」「守りを固めろ」「漁船を集めて補給線を作れ」のように指示すると、実行され、その日数だけ時間が進んで世界が動く。質問や相談だけなら時間は進まない。\n・他県の知事とは、同盟・不可侵・降伏の勧告などを文章で直接交渉できる。会話では時間は進まない。\n・ほかの46都道府県は、それぞれ別の AI が自分の県のために動く。審判の AI は全員の動きを同じ基準で審査するだけで、勝ち負けの計算はゲームが行う。\n・地図は指でずらしたり、2本指（PC はホイール）で拡大・縮小できる。区画を押すと、その区画の名前を文に入れたり、その県の知事と話したりできる。`,
     };
     ensureWar(g);
     g.player = { name: `${H.full}の知事補佐`, abilities: `${H.full}の行政・外交・部隊の指揮。強み: ${H.spec}`, power: `${H.full}の国力（人口${H.pop}万人）に見合う`, limits: '一県の力しかない。補給が尽きると戦えない。' };
@@ -1374,7 +1375,7 @@ ${lines.join('\n')}
         if (back) P.d[back].t += retreat;
         D.o = winner; D.t = Math.max(1, occupy);
         P.lastMoves.push({ from: list.find((o) => o.f === winner).from, to, f: winner, win: 1, sea: list.some((o) => o.type === 'sea') ? 1 : 0 });
-        report.push({ k: 'battle', text: `${names}が${pfName(defender)}の${dShort(to)}を占領（攻め ${atkN}・守り ${defT}${retreat ? `・${retreat}が退却` : ''}）`, good: winner === P.home, bad: defender === P.home, to });
+        report.push({ k: 'battle', text: `${names}が${pfName(defender)}の${dShort(to)}を占領${A > Dv * 2 ? '（圧勝）' : '（激戦の末）'}${retreat ? '。守っていた部隊の一部は退却した' : ''}`, good: winner === P.home, bad: defender === P.home, to });
         if (defender === P.home || winner === P.home) relAdd(g, defender === P.home ? winner : defender, -12);
       } else {
         const aLoss = clamp(0.25 + (0.25 * Dv) / Math.max(A, 1), 0.25, 0.9);
@@ -1382,7 +1383,7 @@ ${lines.join('\n')}
         list.forEach((o) => { if (P.d[o.from].o === o.f) P.d[o.from].t += Math.round(o.n * (1 - aLoss)); });
         D.t = Math.max(1, Math.round(defT * (1 - dLoss)));
         list.forEach((o) => P.lastMoves.push({ from: o.from, to, f: o.f, win: 0, sea: o.type === 'sea' ? 1 : 0 }));
-        report.push({ k: 'battle', text: `${pfName(defender)}が${dShort(to)}で${names}の攻撃を退けた（攻め ${atkN}・守り ${defT}）`, good: defender === P.home, bad: list.some((o) => o.f === P.home), to });
+        report.push({ k: 'battle', text: `${pfName(defender)}が${dShort(to)}で${names}の攻撃を退けた${Dv > A * 2 ? '（攻め側は大きな損害）' : '（激戦）'}`, good: defender === P.home, bad: list.some((o) => o.f === P.home), to });
         if (list.some((o) => o.f === P.home)) relAdd(g, defender, -10);
         if (defender === P.home) list.forEach((o) => relAdd(g, o.f, -10));
       }
@@ -1557,8 +1558,9 @@ ${hist || '（はじめて）'}
 知事補佐: ${text}
 
 決まり:
+- 知事補佐は兵の数などの細かい数字を気にしない。返事では兵の数・補充などの数字を出さず、「手薄」「優勢」「互角」「かなり厳しい」のような言葉で伝える。兵の配分はあなたたちが判断する。
 - 知事補佐の指示の意図をそのまま受け取る（弱めない・すり替えない）。実行できない部分（隣り合っていない、兵が足りない、同盟・不可侵の相手を攻めるなど）は、理由と代案を率直に伝える。
-- 軍の動きは orders にする: attack（隣の他勢力の区画を攻める）／move（隣の自分の区画へ兵を移す）／sea（海に面した区画から、近くの海沿いの区画へ船で上陸。1 回の指示で 1 つまで）。from と to は区画 id、n は兵の数（その区画の兵を超えない。数の指示がなければ、守りを残した妥当な数を決める）。
+- 軍の動きは orders にする: attack（隣の他勢力の区画を攻める）／move（隣の自分の区画へ兵を移す）／sea（海に面した区画から、近くの海沿いの区画へ船で上陸。1 回の指示で 1 つまで）。from と to は区画 id、n は兵の数（その区画の兵を超えない。指示の強さ（全力で・少しだけ 等）に合わせ、守りを残した妥当な数をあなたたちが決める）。
 - 戦いの結果はゲームが計算する（攻め側の兵 > 守り × 1.25 で占領。県庁は守り ×1.2、橋・トンネル越しや上陸は攻め側が不利）。勝ち目の薄い攻撃を命じられたら、実行はするが危険を一言伝える。
 - 軍事以外の施策（徴兵・物資の調達・宣伝・密偵・防衛工事・産業など）は policy に一文でまとめる（実現できるかは審判が判定する）。
 - 他県との外交（同盟・不可侵・降伏の勧告など）は、知事補佐が相手の知事と直接話して決める。あなたたちは助言だけをし、勝手に外交を決めない。
@@ -1578,7 +1580,7 @@ ${res.verdict ? `【施策の判定】${{ success: '成功', partial: '一部成
 【声明】${res.statements.map((s) => `${pfName(s.f)}「${s.text}」`).join('／') || 'なし'}
 【審判の総評】${res.gmNotes || 'なし'}
 次の JSON だけを返す:
-{"report": "幹部からの報告（3〜6文。わが県に関わることを先に、次に周りの大きな動き。最後に、次に考えるべきことを一言）"}`;
+{"report": "幹部からの報告（3〜6文。わが県に関わることを先に、次に周りの大きな動き。最後に、次に考えるべきことを一言。兵の数などの数字は書かず、言葉で伝える）"}`;
   }
   function governorPrompt(g, e, text) {
     const P = g.pref;
@@ -1600,7 +1602,7 @@ ${hist || '（はじめて）'}
 - 人物設定の性格・口調を必ず守る。自分の県の利益と生き残りで考える。プレイヤーに好かれるために性格を曲げない。都合のよすぎる約束はしない。
 - プレイヤーの発言の意図を勝手に言い換えない（疑うのは自由だが、それはあなたの推測として話す）。
 - 合意（agreement）は、プレイヤーがはっきり申し出て、あなたが受け入れると決めたときだけ: alliance = 同盟（互いに攻めない味方）／pact = 不可侵の約束（8週間）／merge = あなたの県がプレイヤーの勢力に加わる（降伏・合併。よほど追い詰められたときだけ）／break = あなたがプレイヤーとの同盟・約束を破棄する。条件がまだ満たされていない・迷っている・断るなら none。
-- 2〜5文で答える。はぐらかすだけで終えず、条件を出す・探る・断る・脅すなど、何か一つは話を動かす。
+- 2〜5文で答える。はぐらかすだけで終えず、条件を出す・探る・断る・脅すなど、何か一つは話を動かす。兵の数などの数字は口にしない（「うちの守りは固か」のように言葉で）。
 次の JSON だけを返す:
 {"reply": "${govName(f)}の返事", "relation_delta": -10〜10 の整数, "agreement": "none", "stance": "友好 か 中立 か 警戒 か 敵対", "memo": "この先も覚えておくこと（約束・脅し・取引など。無ければ空文字。30字以内）"}`;
   }
@@ -1878,7 +1880,7 @@ ${recentReport(g, 8)}`;
       if (r.o !== D.pref) hatch.push(`<path d="${D.d}"/>`);
       if (r.o === home) meD.push(D.d);
       if (targets.has(id)) tg.push(`<path class="${DIST[sel].adj.includes(id) ? '' : 'seat'}" d="${D.d}"/>`);
-      lblD.push(`<g transform="translate(${D.lx},${D.ly})"><text class="nm" dy="-0.45em">${esc(D.name)}</text><text class="tr${r.o === home ? ' me' : ''}" dy="0.6em">${r.t}</text></g>`);
+      lblD.push(`<g transform="translate(${D.lx},${D.ly})"><text class="nm${r.o === home ? ' me' : ''}">${esc(D.name)}</text></g>`);
     });
     const pb = PREF.map(([pid, full]) => `<path d="${JMAP_SHAPES[full]}"/>`).join('');
     const lblP = PREF.map(([pid, full, short]) => { const [x, y] = JMAP_LABELS[full]; return `<text x="${x}" y="${y}">${esc(short)}</text>`; }).join('');
@@ -2006,13 +2008,15 @@ ${recentReport(g, 8)}`;
     const P = g.pref;
     const fs = warFactions(g);
     const list = Object.values(fs).sort((a, b) => b.ds.length - a.ds.length || b.troops - a.troops);
-    const ranking = list.slice(0, 15).map((f, i) => `<div class="row" style="gap:8px"><span class="muted" style="width:1.6em">${i + 1}</span><span class="swatch" style="background:${factionColor(f.id, P.home)}"></span><b style="flex:1">${esc(pfName(f.id))}${f.id === P.home ? '（あなた）' : ''}</b><span class="muted">${f.ds.length}区画・兵${f.troops}</span></div>`).join('');
+    const ranking = list.slice(0, 15).map((f, i) => `<div class="row" style="gap:8px"><span class="muted" style="width:1.6em">${i + 1}</span><span class="swatch" style="background:${factionColor(f.id, P.home)}"></span><b style="flex:1">${esc(pfName(f.id))}${f.id === P.home ? '（あなた）' : ''}</b><span class="muted">${f.ds.length}区画</span></div>`).join('');
     const al = P.alliances.length ? P.alliances.map((a) => `<div><b>${esc(a.name)}</b><span class="muted">　${a.members.map((m) => esc(PF[m].short)).join('・')}</span></div>`).join('') : '<p class="muted" style="margin:0">いまは同盟はない。</p>';
     return `<div class="muted">生き残り ${list.length} 勢力／全 ${DIST_IDS.length} 区画</div><div class="box" style="display:grid;gap:6px">${ranking}</div><p class="sec" style="margin:0">同盟</p><div class="box" style="display:grid;gap:4px;font-size:14px">${al}</div>
       <label class="selrow">${ic('spark')}<b>1 回の行動で個別に考える県</b><select id="windiv">${[2, 4, 6, 8].map((n) => `<option value="${n}" ${num(P.indiv, 4) === n ? 'selected' : ''}>${n}県</option>`).join('')}</select></label>
       <div class="muted" style="font-size:12px">あなたに関わる県・隣の県から順に、それぞれ別の AI が考えます。遠くの県は 1 週間に 1 回まとめて動きます。数を増やすと待ち時間が長くなります。</div>
       <div class="muted" style="font-size:12px">地図: 色 = 支配している勢力。金色の縁 = あなたの区画。斜線 = もとの県とは別の勢力が支配。太い線 = 県境。点線 = 橋・トンネル。赤い矢印 = 直前の攻撃。沖縄は左上の枠に拡大。</div>`;
   }
+  // 兵の数は見せず、守りの厚さを言葉で
+  function guardWord(t, prod) { const k = t / Math.max(1, prod * 4); return k > 2.5 ? '：とても厚い' : k > 1.4 ? '：厚い' : k > 0.7 ? '：ふつう' : '：手薄'; }
   function warTap(id) {
     S.wsel = id || null;
     S.wtgt = null;
@@ -2070,7 +2074,7 @@ ${recentReport(g, 8)}`;
       const r = P.d[S.wsel];
       const own = r.o === P.home;
       const e = entOf(g, r.o);
-      info = `<div class="winfo"><span class="swatch" style="background:${factionColor(r.o, P.home)}"></span><div class="wi-t"><b>${esc(dShort(S.wsel))}</b><span>${own ? 'あなた' : esc(pfName(r.o))}・兵${r.t}・補充+${sel.prod}/週${sel.cap ? '・県庁' : ''}${sel.sea ? '・海' : ''}</span></div>
+      info = `<div class="winfo"><span class="swatch" style="background:${factionColor(r.o, P.home)}"></span><div class="wi-t"><b>${esc(dShort(S.wsel))}</b><span>${own ? 'あなた' : esc(pfName(r.o))}・守り${guardWord(r.t, sel.prod)}${sel.cap ? '・県庁' : ''}${sel.sea ? '・海' : ''}</span></div>
         <button class="btn" id="wins">文に入れる</button>${!own && e && e.status !== '滅亡' ? `<button class="btn" id="wtalk">知事と話す</button>` : ''}</div>`;
     }
     const panel = S.wpanel === 'log' ? warLogPanel(g) : S.wpanel === 'rank' ? warRankPanel(g) : '';
@@ -2078,7 +2082,7 @@ ${recentReport(g, 8)}`;
     app.classList.add('war');
     app.innerHTML = `
       <div class="wbar pad"><button class="back" id="home" aria-label="題へ戻る">${ic('back')}</button>
-        <div class="wtitle"><b>${esc(pfName(P.home))}</b><span>${esc(g.date)}・🏳${me.ds.length} ⚔${me.troops} #${rank || '-'}</span></div>
+        <div class="wtitle"><b>${esc(pfName(P.home))}</b><span>${esc(g.date)}・${me.ds.length}区画・${rank || '-'}位</span></div>
         ${saveBadge()}
         <button class="wib" id="wlog" aria-label="戦況" aria-pressed="${S.wpanel === 'log'}">${ic('book')}</button>
         <button class="wib" id="wrank" aria-label="勢力" aria-pressed="${S.wpanel === 'rank'}">${ic('chart')}</button>
